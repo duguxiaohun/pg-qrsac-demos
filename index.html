@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PG-QRSAC · CARLA Dual-View Simulation Gallery</title>
+  <meta name="description" content="Boundary-Preserving Game-Guided Distributional Reinforcement Learning for Safe Vehicle-Pedestrian Interaction — CARLA Dual-View Enhanced Visualization Video Gallery." />
+  <meta property="og:title" content="PG-QRSAC · Safe Vehicle–Pedestrian Interaction Demos" />
+  <meta property="og:description" content="12 Full-HD dual-view (Driver 3D AR + Top-Down BEV AR) closed-loop CARLA demonstrations across urban crossings, sudden curb-emergence, out-of-family pedestrians, observation noise, and zero-shot cross-city transfer." />
+  <meta property="og:image" content="posters/01_hero_main_contested_ours.jpg" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-elev: #0d1424;
+      --card: #111a2e;
+      --card-hover: #16223b;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.30);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --dim: #64748b;
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --cyan: #22d3ee;
+      --cyan-soft: rgba(34, 211, 238, 0.12);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.15);
+      --indigo: #818cf8;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-xl: 0 24px 64px rgba(0, 0, 0, 0.55);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", "Microsoft YaHei", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-sans);
+      background:
+        radial-gradient(1200px 620px at 15% -10%, rgba(16, 185, 129, 0.10), transparent 60%),
+        radial-gradient(1000px 520px at 85% -5%, rgba(34, 211, 238, 0.09), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Top Sticky Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(7, 11, 20, 0.80);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 12px var(--emerald);
+    }
+
+    .brand-sub {
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 13px;
+      padding-left: 10px;
+      border-left: 1px solid var(--border-strong);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-link {
+      font-size: 13px;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: all 0.18s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      background: var(--bg-elev);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--emerald);
+      color: #03150e;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 44px 0 28px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(26px, 3.4vw, 44px);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      max-width: 1020px;
+      margin: 0 auto 14px;
+      background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      font-size: clamp(14px, 1.35vw, 17px);
+      color: var(--muted);
+      max-width: 820px;
+      margin: 0 auto 24px;
+    }
+
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(17, 26, 46, 0.85);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: #e2e8f0;
+    }
+
+    .stat-pill strong {
+      color: var(--emerald);
+      font-family: var(--font-mono);
+      font-weight: 700;
+    }
+
+    /* Featured Hero Theater */
+    .hero-theater {
+      background: var(--bg-elev);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow-xl);
+      text-align: left;
+    }
+
+    .theater-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding: 2px 4px;
+    }
+
+    .hero-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .hero-tab {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.18s ease;
+    }
+
+    .hero-tab:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .hero-tab.active {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(16, 185, 129, 0.55);
+      color: #ecfdf5;
+    }
+
+    .tab-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .hero-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .ctrl-label {
+      font-size: 12px;
+      color: var(--dim);
+      margin-right: 4px;
+    }
+
+    .speed-btn, .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .speed-btn:hover, .icon-btn:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .speed-btn.active {
+      background: var(--cyan-soft);
+      border-color: rgba(34, 211, 238, 0.55);
+      color: var(--cyan);
+    }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #04070d;
+      border: 1px solid var(--border);
+    }
+
+    .video-frame video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      background: #04070d;
+    }
+
+    .theater-caption {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 6px 2px;
+    }
+
+    .theater-caption-text h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .theater-caption-text p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Visual AR Legend */
+    .legend-section {
+      padding: 26px 0 10px;
+    }
+
+    .legend-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .legend-card {
+      background: rgba(17, 26, 46, 0.72);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .legend-swatch {
+      width: 12px;
+      height: 36px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .sw-corridor { background: linear-gradient(180deg, var(--emerald), var(--amber), var(--red)); }
+    .sw-belief { background: linear-gradient(180deg, #2dd4bf, var(--amber), var(--red)); }
+    .sw-gate { background: repeating-linear-gradient(180deg, var(--amber) 0 6px, transparent 6px 10px); border: 1px solid rgba(245, 158, 11, 0.5); }
+    .sw-noise { background: linear-gradient(180deg, var(--cyan), rgba(34, 211, 238, 0.25)); }
+
+    .legend-card h4 {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 3px;
+      color: var(--text);
+    }
+
+    .legend-card p {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* Gallery Section */
+    .gallery-section {
+      padding: 36px 0 72px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(20px, 2.2vw, 28px);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      margin-bottom: 4px;
+    }
+
+    .section-header p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Filter Tabs */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .filter-pill {
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--muted);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.18s ease;
+    }
+
+    .filter-pill:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .filter-pill.active {
+      background: var(--text);
+      color: #070b14;
+      border-color: var(--text);
+    }
+
+    .filter-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      opacity: 0.72;
+    }
+
+    /* Video Grid */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .v-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      cursor: pointer;
+    }
+
+    .v-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(34, 211, 238, 0.42);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
+    }
+
+    .v-thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #050811;
+      overflow: hidden;
+    }
+
+    .v-thumb img,
+    .v-thumb video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .v-thumb video {
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .v-card.previewing .v-thumb video {
+      opacity: 1;
+    }
+
+    .v-thumb-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7,11,20,0.42) 0%, transparent 32%, transparent 65%, rgba(7,11,20,0.72) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 12px;
+      pointer-events: none;
+    }
+
+    .v-badges-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      letter-spacing: 0.02em;
+    }
+
+    .badge-cat {
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid rgba(148, 163, 184, 0.30);
+      color: #e2e8f0;
+    }
+
+    .badge-map {
+      background: rgba(8, 51, 68, 0.82);
+      border: 1px solid rgba(34, 211, 238, 0.40);
+      color: #67e8f9;
+      font-family: var(--font-mono);
+    }
+
+    .badge-layout-a {
+      background: rgba(6, 78, 59, 0.85);
+      border: 1px solid rgba(16, 185, 129, 0.55);
+      color: #a7f3d0;
+    }
+
+    .play-fab {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%) scale(0.96);
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.78);
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+      transition: all 0.2s ease;
+      pointer-events: none;
+    }
+
+    .play-fab::after {
+      content: "";
+      border-style: solid;
+      border-width: 10px 0 10px 17px;
+      border-color: transparent transparent transparent #ffffff;
+      margin-left: 4px;
+    }
+
+    .v-card:hover .play-fab {
+      transform: translate(-50%, -50%) scale(1.06);
+      background: rgba(16, 185, 129, 0.90);
+      border-color: #ffffff;
+    }
+
+    .v-card.previewing .play-fab {
+      opacity: 0.22;
+    }
+
+    .v-badges-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #e2e8f0;
+    }
+
+    .v-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .v-title {
+      font-size: 16px;
+      font-weight: 750;
+      color: var(--text);
+      line-height: 1.32;
+    }
+
+    .v-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .metrics-strip {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .metrics-strip.single {
+      grid-template-columns: 1fr;
+    }
+
+    .m-box {
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12px;
+      border: 1px solid transparent;
+    }
+
+    .m-ours {
+      background: var(--emerald-soft);
+      border-color: rgba(16, 185, 129, 0.28);
+    }
+
+    .m-base-coll {
+      background: var(--red-soft);
+      border-color: rgba(239, 68, 68, 0.30);
+    }
+
+    .m-base-warn {
+      background: var(--amber-soft);
+      border-color: rgba(245, 158, 11, 0.30);
+    }
+
+    .m-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      margin-bottom: 3px;
+      gap: 6px;
+    }
+
+    .m-ours .m-head { color: #6ee7b7; }
+    .m-base-coll .m-head { color: #fca5a5; }
+    .m-base-warn .m-head { color: #fcd34d; }
+
+    .m-vals {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: #e2e8f0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Lightbox Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(3, 6, 13, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: min(1240px, 100%);
+      max-height: 94vh;
+      overflow-y: auto;
+      background: var(--bg-elev);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px 18px;
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.78);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .modal-header h3 {
+      font-size: 18px;
+      font-weight: 750;
+      line-height: 1.3;
+    }
+
+    .modal-header p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .modal-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .modal-nav-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-close {
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-close:hover {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: rgba(239, 68, 68, 0.5);
+    }
+
+    .btn-action {
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+    }
+
+    .btn-action:hover {
+      background: var(--card-hover);
+      border-color: var(--cyan);
+    }
+
+    .modal-metrics {
+      margin-top: 12px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 42px;
+      text-align: center;
+      color: var(--dim);
+      font-size: 13px;
+    }
+
+    footer strong { color: var(--muted); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(16, 185, 129, 0.95);
+      color: #03150e;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .legend-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 820px) {
+      .video-grid { grid-template-columns: 1fr; }
+      .brand-sub, .nav-link { display: none; }
+      .metrics-strip { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 540px) {
+      .legend-grid { grid-template-columns: 1fr; }
+      .container, .nav-inner { padding-left: 14px; padding-right: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Top Bar -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>PG-QRSAC</span>
+        <span class="brand-sub" data-i18n="navSub">CARLA 双视角增强仿真展示</span>
+      </div>
+      <div class="nav-actions">
+        <a class="nav-link" href="#featured" data-i18n="navFeatured">旗舰演示</a>
+        <a class="nav-link" href="#legend" data-i18n="navLegend">可视化图例</a>
+        <a class="nav-link" href="#gallery" data-i18n="navGallery">全部 12 支视频</a>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button class="lang-btn active" id="btn-zh" onclick="setLang('zh')">中文</button>
+          <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Section -->
+    <section class="hero" id="featured">
+      <div class="eyebrow" data-i18n="eyebrow">CARLA 0.9.15 · 闭环双视角增强仿真视频集</div>
+      <h1 data-i18n="heroTitle">面向安全人车交互的边界保持博弈引导分布式强化学习</h1>
+      <p class="hero-sub" data-i18n="heroSub">
+        严格纯运动学观测（零特权标签），在 3 座真实 CARLA 城市与 4 类零样本压测场景下，以「车辆主视角 3D AR + 俯视 BEV AR + 实时认知信念与安全包络仪表盘」直观呈现 PG-QRSAC 的安全平滑决策优势。
+      </p>
+
+      <div class="stats-row">
+        <div class="stat-pill"><strong data-i18n="stat1v">12 支</strong> <span data-i18n="stat1k">1080p 双视角仿真</span></div>
+        <div class="stat-pill"><strong data-i18n="stat2v">0 碰撞</strong> <span data-i18n="stat2k">全部展示闭环通过</span></div>
+        <div class="stat-pill"><strong data-i18n="stat3v">3 座城市</strong> <span data-i18n="stat3k">Town10HD · Town01 · Town05</span></div>
+        <div class="stat-pill"><strong data-i18n="stat4v">零样本泛化</strong> <span data-i18n="stat4k">鬼探头 · 族外行人 · 观测噪声</span></div>
+      </div>
+
+      <!-- Dual Hero Featured Theater -->
+      <div class="hero-theater">
+        <div class="theater-topbar">
+          <div class="hero-tabs">
+            <button class="hero-tab active" data-hero="0" onclick="selectHero(0)">
+              <span class="tab-badge">01</span>
+              <span data-i18n="heroTab1">主场景·争夺路口深度剖析</span>
+            </button>
+            <button class="hero-tab" data-hero="5" onclick="selectHero(5)">
+              <span class="tab-badge">06</span>
+              <span data-i18n="heroTab2">1.8 m 突现“鬼探头”深度剖析</span>
+            </button>
+          </div>
+          <div class="hero-controls">
+            <span class="ctrl-label" data-i18n="speedLabel">倍速</span>
+            <button class="speed-btn" data-rate="0.5" onclick="setHeroRate(0.5)">0.5×</button>
+            <button class="speed-btn" data-rate="0.75" onclick="setHeroRate(0.75)">0.75×</button>
+            <button class="speed-btn active" data-rate="1" onclick="setHeroRate(1)">1×</button>
+            <button class="speed-btn" data-rate="1.25" onclick="setHeroRate(1.25)">1.25×</button>
+            <button class="icon-btn" onclick="openModal(currentHeroIdx)" data-i18n="expandBtn">影院全屏</button>
+          </div>
+        </div>
+
+        <div class="video-frame">
+          <video id="heroVideo" controls autoplay muted loop playsinline preload="metadata"
+                 poster="posters/01_hero_main_contested_ours.jpg">
+            <source src="videos/01_hero_main_contested_ours.mp4" type="video/mp4" />
+          </video>
+        </div>
+
+        <div class="theater-caption">
+          <div class="theater-caption-text">
+            <h3 id="heroCapTitle"></h3>
+            <p id="heroCapSub"></p>
+          </div>
+          <div id="heroCapMetrics"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual AR Legend -->
+    <section class="legend-section" id="legend">
+      <div class="legend-grid">
+        <div class="legend-card">
+          <div class="legend-swatch sw-corridor"></div>
+          <div>
+            <h4 data-i18n="leg1t">动态安全包络色带</h4>
+            <p data-i18n="leg1d">绿色代表自由 RL 平滑通行；琥珀色代表连续安全帽 u_cap 瞬时介入限速；红色代表重刹（&lt; -3 m/s²）或碰撞。</p>
+          </div>
+        </div>
+        <div class="legend-card">
+          <div class="legend-swatch sw-belief"></div>
+          <div>
+            <h4 data-i18n="leg2t">行人在线认知信念 P(L₀)</h4>
+            <p data-i18n="leg2d">3D 框与俯视光环随纯运动学在线推断实时变色：青绿（礼让 L₁）→ 琥珀（不确定）→ 橙红（高风险不礼让 L₀）。</p>
+          </div>
+        </div>
+        <div class="legend-card">
+          <div class="legend-swatch sw-gate"></div>
+          <div>
+            <h4 data-i18n="leg3t">1.8 m 突现观测门控线</h4>
+            <p data-i18n="leg3d">“鬼探头”场景中，行人在距离车道线 1.8 m 外呈虚线隐藏态，跨过琥珀虚线瞬间触发 EMERGED! 脉冲与信念跃迁。</p>
+          </div>
+        </div>
+        <div class="legend-card">
+          <div class="legend-swatch sw-noise"></div>
+          <div>
+            <h4 data-i18n="leg4t">传感器观测噪声可视化</h4>
+            <p data-i18n="leg4d">噪声场景叠加青色虚线与抖动检测框（0.2 m / 0.2 m/s 高斯噪声），直观对比真实位置与含噪观测下的决策稳健性。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full 12-Video Filterable Gallery -->
+    <section class="gallery-section" id="gallery">
+      <div class="section-header">
+        <div>
+          <h2 data-i18n="galleryTitle">全场景与核心论点仿真视频库</h2>
+          <p data-i18n="gallerySub">悬停卡片即可静音预览，点击任意卡片进入 1080p 影院模式（支持 0.5× 慢放逐帧观察与键盘 ←/→ 切换）。</p>
+        </div>
+      </div>
+
+      <div class="filter-bar" id="filterBar"></div>
+      <div class="video-grid" id="videoGrid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><strong data-i18n="footerStrong">PG-QRSAC · CARLA Closed-Loop Dual-View Simulation Showcase</strong></p>
+      <p style="margin-top: 6px;" data-i18n="footerNote">所有视频均由 CARLA 0.9.15 Epic 渲染实时闭环录制，同编号对比视频严格采用相同随机种子与行人轨迹。</p>
+    </div>
+  </footer>
+
+  <!-- Theater Lightbox Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" onclick="onBackdropClick(event)">
+    <div class="modal-dialog" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div>
+          <h3 id="modalTitle"></h3>
+          <p id="modalSub"></p>
+        </div>
+        <button class="btn-close" onclick="closeModal()" aria-label="Close">×</button>
+      </div>
+
+      <div class="video-frame">
+        <video id="modalVideo" controls autoplay loop playsinline></video>
+      </div>
+
+      <div class="modal-toolbar">
+        <div class="modal-nav-group">
+          <button class="btn-action" onclick="stepModal(-1)" data-i18n="prevBtn">← 上一支</button>
+          <button class="btn-action" onclick="stepModal(1)" data-i18n="nextBtn">下一支 →</button>
+          <button class="btn-action" onclick="copyShareLink()" data-i18n="shareBtn">复制该视频直链</button>
+          <a class="btn-action" id="modalDownload" download data-i18n="downloadBtn">下载 MP4</a>
+        </div>
+        <div class="hero-controls">
+          <span class="ctrl-label" data-i18n="speedLabel">倍速</span>
+          <button class="speed-btn modal-spd" data-rate="0.5" onclick="setModalRate(0.5)">0.5×</button>
+          <button class="speed-btn modal-spd" data-rate="0.75" onclick="setModalRate(0.75)">0.75×</button>
+          <button class="speed-btn modal-spd active" data-rate="1" onclick="setModalRate(1)">1×</button>
+          <button class="speed-btn modal-spd" data-rate="1.25" onclick="setModalRate(1.25)">1.25×</button>
+        </div>
+      </div>
+
+      <div class="modal-metrics" id="modalMetrics"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const I18N = {
+      zh: {
+        navSub: "CARLA 双视角增强仿真展示",
+        navFeatured: "旗舰演示",
+        navLegend: "可视化图例",
+        navGallery: "全部 12 支视频",
+        eyebrow: "CARLA 0.9.15 · 闭环双视角增强仿真视频集",
+        heroTitle: "面向安全人车交互的边界保持博弈引导分布式强化学习",
+        heroSub: "严格纯运动学观测（零特权标签），在 3 座真实 CARLA 城市与 4 类零样本压测场景下，以「车辆主视角 3D AR + 俯视 BEV AR + 实时认知信念与安全包络仪表盘」直观呈现 PG-QRSAC 的安全平滑决策优势。",
+        stat1v: "12 支", stat1k: "1080p 双视角仿真",
+        stat2v: "0 碰撞", stat2k: "全部展示闭环通过",
+        stat3v: "3 座城市", stat3k: "Town10HD · Town01 · Town05",
+        stat4v: "零样本泛化", stat4k: "鬼探头 · 族外行人 · 观测噪声",
+        heroTab1: "主场景·争夺路口深度剖析",
+        heroTab2: "1.8 m 突现“鬼探头”深度剖析",
+        speedLabel: "倍速",
+        expandBtn: "影院全屏",
+        leg1t: "动态安全包络色带",
+        leg1d: "绿色代表自由 RL 平滑通行；琥珀色代表连续安全帽 u_cap 瞬时介入限速；红色代表重刹（< -3 m/s²）或碰撞。",
+        leg2t: "行人在线认知信念 P(L₀)",
+        leg2d: "3D 框与俯视光环随纯运动学在线推断实时变色：青绿（礼让 L₁）→ 琥珀（不确定）→ 橙红（高风险不礼让 L₀）。",
+        leg3t: "1.8 m 突现观测门控线",
+        leg3d: "“鬼探头”场景中，行人在距离车道线 1.8 m 外呈虚线隐藏态，跨过琥珀虚线瞬间触发 EMERGED! 脉冲与信念跃迁。",
+        leg4t: "传感器观测噪声可视化",
+        leg4d: "噪声场景叠加青色虚线与抖动检测框（0.2 m / 0.2 m/s 高斯噪声），直观对比真实位置与含噪观测下的决策稳健性。",
+        galleryTitle: "全场景与核心论点仿真视频库",
+        gallerySub: "悬停卡片即可静音预览，点击任意卡片进入 1080p 影院模式（支持 0.5× 慢放逐帧观察与键盘 ←/→ 切换）。",
+        footerStrong: "PG-QRSAC · CARLA 双视角增强仿真视频展示页",
+        footerNote: "所有视频均由 CARLA 0.9.15 Epic 画质实时闭环录制，同编号对比视频严格采用相同随机种子与行人轨迹。",
+        prevBtn: "← 上一支",
+        nextBtn: "下一支 →",
+        shareBtn: "复制该视频直链",
+        downloadBtn: "下载 MP4",
+        copied: "已复制该视频的分享链接",
+        layoutA: "深度剖析 · 全仪表盘",
+        layoutB: "同场景上下同步对比",
+        oursLabel: "我方 PG-QRSAC + 连续滤波",
+        safePass: "安全通过",
+        collision: "发生碰撞",
+        freeze: "死锁冻结",
+        hb: "重刹",
+        pass: "通行",
+        cats: {
+          all: "全部场景",
+          deep: "旗舰深度剖析",
+          teacher: "超越老师与防死锁",
+          safety: "安全滤波与风险厌恶",
+          stress: "零样本极限压测",
+          city: "跨城零样本泛化"
+        }
+      },
+      en: {
+        navSub: "CARLA Dual-View Simulation Gallery",
+        navFeatured: "Featured",
+        navLegend: "Visual Guide",
+        navGallery: "All 12 Videos",
+        eyebrow: "CARLA 0.9.15 · Closed-Loop Dual-View AR Demonstrations",
+        heroTitle: "Boundary-Preserving Game-Guided Distributional RL for Safe Vehicle–Pedestrian Interaction",
+        heroSub: "Pure-kinematics observations (zero privileged inputs) across 3 real CARLA cities and 4 zero-shot stress suites — showcased through synchronized Driver 3D AR, Top-Down BEV AR, and live belief/envelope telemetry.",
+        stat1v: "12 Clips", stat1k: "1080p Dual-View AR",
+        stat2v: "0 Collisions", stat2k: "Across All Featured Runs",
+        stat3v: "3 Cities", stat3k: "Town10HD · Town01 · Town05",
+        stat4v: "Zero-Shot", stat4k: "Sudden Emergence · OOF · Noise",
+        heroTab1: "Contested Crossing Deep-Dive",
+        heroTab2: "1.8 m Sudden Emergence Deep-Dive",
+        speedLabel: "Speed",
+        expandBtn: "Theater Mode",
+        leg1t: "Dynamic Safety Corridor",
+        leg1d: "Emerald: unshielded smooth RL; Amber: continuous safety cap u_cap actively binding; Red: hard braking (< -3 m/s²) or collision.",
+        leg2t: "Online Cognitive Belief P(L₀)",
+        leg2d: "3D brackets & BEV rings dynamically track inferred pedestrian inattentiveness from pure kinematics: Teal (Polite L₁) → Amber → Red (Oblivious L₀).",
+        leg3t: "1.8 m Emergence Gate",
+        leg3d: "In sudden curb-emergence scenes, pedestrians stay dashed/hidden beyond 1.8 m and trigger an EMERGED! pulse upon crossing the amber line.",
+        leg4t: "Sensor Noise Visualization",
+        leg4d: "Gaussian perception noise (0.2 m pos / 0.2 m/s vel) is rendered as jittering cyan brackets & error tethers against ground-truth locations.",
+        galleryTitle: "Complete Scenario & Thesis Comparison Gallery",
+        gallerySub: "Hover any card for instant preview, or click to open 1080p Theater Mode with 0.5× slow-motion and ←/→ keyboard navigation.",
+        footerStrong: "PG-QRSAC · CARLA Closed-Loop Dual-View Simulation Showcase",
+        footerNote: "All videos are recorded in closed-loop CARLA 0.9.15 (Epic quality); head-to-head comparisons share identical random seeds and pedestrian trajectories.",
+        prevBtn: "← Previous",
+        nextBtn: "Next →",
+        shareBtn: "Copy Direct Link",
+        downloadBtn: "Download MP4",
+        copied: "Direct video link copied to clipboard",
+        layoutA: "Deep-Dive Telemetry",
+        layoutB: "Paired Head-to-Head",
+        oursLabel: "PG-QRSAC + Continuous Filter (Ours)",
+        safePass: "SAFE PASS",
+        collision: "COLLISION",
+        freeze: "FREEZE",
+        hb: "HB",
+        pass: "Pass",
+        cats: {
+          all: "All Scenarios",
+          deep: "Deep-Dive Showcases",
+          teacher: "Teacher & Anti-Freeze",
+          safety: "Filter & Risk Aversion",
+          stress: "Zero-Shot Stress Tests",
+          city: "Cross-City Transfer"
+        }
+      }
+    };
+
+    const VIDEOS = [
+      {
+        id: "01",
+        file: "01_hero_main_contested_ours.mp4",
+        poster: "01_hero_main_contested_ours.jpg",
+        layout: "A",
+        group: "deep",
+        map: "Town10HD_Opt",
+        bandZh: "争夺场景", bandEn: "Contested",
+        size: "1.0 MB",
+        catZh: "旗舰深度剖析", catEn: "Hero Deep-Dive",
+        titleZh: "01 · 主场景争夺路口：连续安全滤波与在线信念协同",
+        titleEn: "01 · Contested Urban Crossing: Online Belief & Continuous Safety Cap",
+        descZh: "完整展示 11 档细粒度 RL 策略、逐行人 L₀/L₁/L₂ 信念演化、u_cap 瞬时介入限速与 32 分位 CVaR-15% 尾部分布，5.4 s 零碰撞平滑通过。",
+        descEn: "Full telemetry walkthrough of our 11-cmd risk-averse RL actor, live L₀/L₁/L₂ kinematic belief updates, brief continuous u_cap binding, and 32-quantile CVaR-15% strip.",
+        ours: { coll: 0, hb: "0.60 s", pass: "5.4 s", u: "-7.20" },
+        base: null
+      },
+      {
+        id: "02",
+        file: "02_compare_comfort_vs_teacher5.mp4",
+        poster: "02_compare_comfort_vs_teacher5.jpg",
+        layout: "B",
+        group: "teacher",
+        map: "Town10HD_Opt",
+        bandZh: "争夺场景", bandEn: "Contested",
+        size: "1.8 MB",
+        catZh: "超越粗粒度老师", catEn: "Surpassing Teacher",
+        titleZh: "02 · 细粒度 RL 超越 5 档博弈老师：重刹时间减半",
+        titleEn: "02 · Fine-Grained RL Surpasses Its 5-Command Game Teacher",
+        descZh: "同一争夺路口下，退火引导训练出的 11 档 RL 策略摆脱了粗粒度老师的阶跃急刹，重刹时长由 1.20 s 降至 0.60 s 且综合效用更高。",
+        descEn: "On the identical contested crossing, boundary-preserving guidance lets the 11-cmd RL policy cut hard braking in half (0.60 s vs. 1.20 s) over its guiding teacher.",
+        ours: { coll: 0, hb: "0.60 s", pass: "7.6 s", u: "-9.40" },
+        base: { nameZh: "5 档博弈规划老师", nameEn: "5-Cmd Game Teacher", coll: 0, freeze: false, hb: "1.20 s", pass: "7.0 s", u: "-10.60" }
+      },
+      {
+        id: "03",
+        file: "03_compare_ours_vs_rule_contested.mp4",
+        poster: "03_compare_ours_vs_rule_contested.jpg",
+        layout: "B",
+        group: "teacher",
+        map: "Town10HD_Opt",
+        bandZh: "争夺场景", bandEn: "Contested",
+        size: "1.9 MB",
+        catZh: "博弈协商 vs 规则", catEn: "Game RL vs Rules",
+        titleZh: "03 · 交互协商通行 vs 特权 TTC 规则路口停死",
+        titleEn: "03 · Interactive Negotiation vs. Privileged TTC-Reactive Rule Freeze",
+        descZh: "在多行人争夺路口中，我方精准识别交互空档平稳通过；传统 TTC-Reactive 规则在路边犹豫停死超过 13 秒（U = -31.2）。",
+        descEn: "Ours negotiates the contested crossing cleanly, whereas the privileged TTC-Reactive reference freezes indefinitely at the crosswalk.",
+        ours: { coll: 0, hb: "0.60 s", pass: "7.6 s", u: "-9.40" },
+        base: { nameZh: "TTC-Reactive 规则基线", nameEn: "TTC-Reactive Rule", coll: 0, freeze: true, hb: "0.40 s", pass: "> 13 s", u: "-31.20" }
+      },
+      {
+        id: "04",
+        file: "04_compare_filter_vs_unshielded_main.mp4",
+        poster: "04_compare_filter_vs_unshielded_main.jpg",
+        layout: "B",
+        group: "safety",
+        map: "Town10HD_Opt",
+        bandZh: "争夺场景", bandEn: "Contested",
+        size: "1.2 MB",
+        catZh: "运行期滤波必要性", catEn: "Runtime Filter Necessity",
+        titleZh: "04 · 连续安全滤波如何化解样本外边界尾碰撞",
+        titleEn: "04 · Continuous Safety Envelope Eliminates Unseen Pre-Contact Collisions",
+        descZh: "面对罕见边界状态，无滤波裸 RL 策略因样本外乐观估计在 3.4 s 撞车（U = -80.0）；挂载连续安全包络 u_cap 后平稳化解，5.4 s 零碰撞通过。",
+        descEn: "On an unseen pre-contact boundary state, standalone RL overestimates value and collides at 3.4 s; adding continuous u_cap prevents the crash smoothly.",
+        ours: { coll: 0, hb: "0.60 s", pass: "5.4 s", u: "-7.20" },
+        base: { nameZh: "裸 PG-QRSAC（无滤波）", nameEn: "Standalone PG-QRSAC", coll: 1, freeze: false, hb: "0.00 s", pass: "3.4 s", u: "-80.0" }
+      },
+      {
+        id: "05",
+        file: "05_compare_antifreeze_vs_teacher5.mp4",
+        poster: "05_compare_antifreeze_vs_teacher5.jpg",
+        layout: "B",
+        group: "teacher",
+        map: "Town10HD_Opt",
+        bandZh: "争夺场景", bandEn: "Contested",
+        size: "1.5 MB",
+        catZh: "平滑通行 vs 死锁", catEn: "Anti-Freeze Envelope",
+        titleZh: "05 · 概率插值连续包络避免粗粒度规划器死锁停滞",
+        titleEn: "05 · Continuous Speed Envelope Prevents Coarse-Grid Deadlock Freezing",
+        descZh: "同一边界场景下，粗粒度 5 档博弈规划器重刹 1.80 s 后陷入死锁停滞（> 13 s）；我方凭借概率插值连续上限 5.4 s 流畅通过。",
+        descEn: "While the coarse 5-cmd game planner brakes heavily (1.80 s) and freezes in deadlock (> 13 s), our probability-interpolated cap clears cleanly in 5.4 s.",
+        ours: { coll: 0, hb: "0.60 s", pass: "5.4 s", u: "-7.20" },
+        base: { nameZh: "5 档博弈规划老师", nameEn: "5-Cmd Game Teacher", coll: 0, freeze: true, hb: "1.80 s", pass: "> 13 s", u: "-35.40" }
+      },
+      {
+        id: "06",
+        file: "06_hero_ghost_emergence_ours.mp4",
+        poster: "06_hero_ghost_emergence_ours.jpg",
+        layout: "A",
+        group: "deep",
+        map: "Town10HD_Opt",
+        bandZh: "1.8 m 突现·争夺", bandEn: "1.8 m Emergence",
+        size: "1.3 MB",
+        catZh: "突现“鬼探头”剖析", catEn: "Sudden Emergence",
+        titleZh: "06 · 零样本 1.8 m 突现“鬼探头”（论文 Fig. 1 同款场景）",
+        titleEn: "06 · Zero-Shot Sudden Curb-Emergence (1.8 m Gate, Paper Fig. 1 & 3b)",
+        descZh: "未重新训练直接泛化：3 名行人在 1.8 m 琥珀虚线外完全不可见，跨线瞬间触发 EMERGED! 脉冲、在线更新 P(L₀) 并由 u_cap 平稳兜底通过。",
+        descEn: "Zero-shot transfer without retraining: pedestrians remain masked outside the 1.8 m curb gate until sudden appearance triggers online belief update and smooth safe passage.",
+        ours: { coll: 0, hb: "0.60 s", pass: "6.2 s", u: "-8.00" },
+        base: null
+      },
+      {
+        id: "07",
+        file: "07_compare_ghost_emergence_filter.mp4",
+        poster: "07_compare_ghost_emergence_filter.jpg",
+        layout: "B",
+        group: "stress",
+        map: "Town10HD_Opt",
+        bandZh: "1.8 m 突现·利车", bandEn: "1.8 m Emergence",
+        size: "1.3 MB",
+        catZh: "鬼探头极限压测", catEn: "Emergence Stress",
+        titleZh: "07 · 1.8 m 贴线“鬼探头”：联合控制 0 碰撞 vs 裸策略撞车",
+        titleEn: "07 · Sudden Curb-Emergence: Conjunctive Control vs. Standalone RL",
+        descZh: "行人贴近车道边缘 1.8 m 突然闪现时，无滤波裸 RL 策略来不及反应直接碰撞（U = -81.2）；联合控制 min(u_RL, u_cap) 即刻收敛零碰撞通过。",
+        descEn: "When a pedestrian emerges abruptly at 1.8 m, standalone RL collides (U = -81.2), whereas conjunctive control min(u_RL, u_cap) achieves zero collision.",
+        ours: { coll: 0, hb: "1.20 s", pass: "6.0 s", u: "-9.60" },
+        base: { nameZh: "裸 PG-QRSAC（无滤波）", nameEn: "Standalone PG-QRSAC", coll: 1, freeze: false, hb: "0.40 s", pass: "2.8 s", u: "-81.2" }
+      },
+      {
+        id: "08",
+        file: "08_compare_oof_pedestrians.mp4",
+        poster: "08_compare_oof_pedestrians.jpg",
+        layout: "B",
+        group: "stress",
+        map: "Town10HD_Opt",
+        bandZh: "族外行人·利人", bandEn: "Out-of-Family",
+        size: "2.1 MB",
+        catZh: "族外行为失配压测", catEn: "Out-of-Family OOF",
+        titleZh: "08 · 零样本族外行人（无近缘减速 / 路中犹豫停顿）",
+        titleEn: "08 · Zero-Shot Out-of-Family Pedestrians (No Slowdown / Hesitators)",
+        descZh: "行人刻意打破训练期运动学假设（全速逼近并在车道中突然停顿 HESITANT）：裸策略发生碰撞，我方联合控制保持 0 碰撞稳健通过。",
+        descEn: "Pedestrians intentionally break the in-family kinematic signature (full-speed curb approach & mid-lane pauses): standalone RL collides while our filtered policy stays safe.",
+        ours: { coll: 0, hb: "1.80 s", pass: "7.6 s", u: "-13.00" },
+        base: { nameZh: "裸 PG-QRSAC（无滤波）", nameEn: "Standalone PG-QRSAC", coll: 1, freeze: false, hb: "1.20 s", pass: "8.8 s", u: "-83.6" }
+      },
+      {
+        id: "09",
+        file: "09_compare_risk_averse_vs_filtered_sac.mp4",
+        poster: "09_compare_risk_averse_vs_filtered_sac.jpg",
+        layout: "B",
+        group: "safety",
+        map: "Town10HD_Opt",
+        bandZh: "主场景·利车", bandEn: "Car-Favoured",
+        size: "1.1 MB",
+        catZh: "风险厌恶 vs 同滤波 SAC", catEn: "CVaR vs Filtered SAC",
+        titleZh: "09 · 同安全滤波器下：CVaR-15% PG-QRSAC vs 风险中性 SAC",
+        titleEn: "09 · CVaR-15% PG-QRSAC vs. Risk-Neutral SAC Under Identical Filter",
+        descZh: "即便套上完全一致的连续安全滤波器，无引导风险中性 SAC 仍顶着插值边界发生碰撞（U = -83.0）；我方 0.00 s 重刹、2.6 s 干脆通过。",
+        descEn: "Even wrapped in the exact same continuous safety filter, unguided risk-neutral SAC pushes against the boundary and collides; Ours clears in 2.6 s with 0.00 s hard braking.",
+        ours: { coll: 0, hb: "0.00 s", pass: "2.6 s", u: "-2.60" },
+        base: { nameZh: "同域 SAC + 相同滤波器", nameEn: "Filtered Discrete SAC", coll: 1, freeze: false, hb: "1.00 s", pass: "2.8 s", u: "-83.0" }
+      },
+      {
+        id: "10",
+        file: "10_compare_obs_noise_vs_filtered_sac.mp4",
+        poster: "10_compare_obs_noise_vs_filtered_sac.jpg",
+        layout: "B",
+        group: "stress",
+        map: "Town10HD_Opt",
+        bandZh: "观测噪声 0.2m/s", bandEn: "Sensor Noise",
+        size: "1.1 MB",
+        catZh: "传感器噪声鲁棒性", catEn: "Observation Noise",
+        titleZh: "10 · 零样本高斯感知噪声（0.2 m / 0.2 m/s 实时抖动）",
+        titleEn: "10 · Zero-Shot Gaussian Sensor Noise (0.2 m Pos / 0.2 m/s Vel)",
+        descZh: "青色抖动框与虚线直观展示实时感知误差：同滤波 SAC 急刹至 -5.6 m/s² 后依然碰撞；我方零样本抗噪 2.6 s 平稳安全通过。",
+        descEn: "Cyan jittering brackets & tethers visualize real-time detection error: Filtered SAC slams -5.6 m/s² hard brake and still collides, while Ours clears safely.",
+        ours: { coll: 0, hb: "0.40 s", pass: "2.6 s", u: "-3.80" },
+        base: { nameZh: "同域 SAC + 相同滤波器", nameEn: "Filtered Discrete SAC", coll: 1, freeze: false, hb: "1.20 s", pass: "3.9 s", u: "-83.6" }
+      },
+      {
+        id: "11",
+        file: "11_multicity_town01_riverside.mp4",
+        poster: "11_multicity_town01_riverside.jpg",
+        layout: "B",
+        group: "city",
+        map: "Town01",
+        bandZh: "跨城·河畔礼让", bandEn: "Town01 Polite",
+        size: "1.2 MB",
+        catZh: "零样本跨城泛化", catEn: "Cross-City Zero-Shot",
+        titleZh: "11 · 零样本迁至 Town01 河畔社区（礼让型 3 行人交互）",
+        titleEn: "11 · Zero-Shot Transfer to Town01 Riverside Residential",
+        descZh: "同一 Town10HD 模型零样本迁移至全新街景：在线精准识别礼让行人（L₀: 0–3%）顺畅通过；规则基线在 35 m 外急停彻底冻住。",
+        descEn: "Exact same Town10HD-trained policy transferred zero-shot to Town01: infers polite walkers (L₀: 0–3%) and passes smoothly, while TTC-Reactive freezes 35 m back.",
+        ours: { coll: 0, hb: "0.60 s", pass: "9.2 s", u: "-11.00" },
+        base: { nameZh: "TTC-Reactive 规则基线", nameEn: "TTC-Reactive Rule", coll: 0, freeze: true, hb: "0.80 s", pass: "> 13 s", u: "-32.40" }
+      },
+      {
+        id: "12",
+        file: "12_multicity_town05_urban.mp4",
+        poster: "12_multicity_town05_urban.jpg",
+        layout: "B",
+        group: "city",
+        map: "Town05",
+        bandZh: "跨城·现代商务区", bandEn: "Town05 Urban",
+        size: "1.0 MB",
+        catZh: "零样本跨城泛化", catEn: "Cross-City Zero-Shot",
+        titleZh: "12 · 零样本迁至 Town05 现代商务区（高风险 L₀ 实时预警）",
+        titleEn: "12 · Zero-Shot Transfer to Town05 Modern Urban District",
+        descZh: "零样本迁至 Town05 多车道商务街区：在线捕捉高风险行人（L₀: 81–83%）提前触发琥珀色安全包络零碰撞通过；规则基线临近急刹撞车。",
+        descEn: "Zero-shot transfer to Town05: online belief flags high-risk walkers (L₀: 81–83%) and engages the amber safety envelope for 0-collision clearance while TTC-Reactive crashes.",
+        ours: { coll: 0, hb: "1.00 s", pass: "8.6 s", u: "-11.60" },
+        base: { nameZh: "TTC-Reactive 规则基线", nameEn: "TTC-Reactive Rule", coll: 1, freeze: false, hb: "0.80 s", pass: "4.6 s", u: "-82.4" }
+      }
+    ];
+
+    const GROUPS = ["all", "deep", "teacher", "safety", "stress", "city"];
+
+    let lang = new URLSearchParams(window.location.search).get("lang") === "en" ? "en" : "zh";
+    let activeGroup = "all";
+    let currentHeroIdx = 0;
+    let currentModalIdx = null;
+    let modalRate = 1.0;
+
+    function t(key) { return I18N[lang][key]; }
+
+    function buildMetricsHtml(v) {
+      const oursTag = `${t("safePass")}`;
+      const oursVals = `${t("pass")} ${v.ours.pass} · ${t("hb")} ${v.ours.hb} · U = ${v.ours.u}`;
+      if (!v.base) {
+        return `
+          <div class="metrics-strip single">
+            <div class="m-box m-ours">
+              <div class="m-head"><span>${t("oursLabel")}</span><span>✓ ${oursTag}</span></div>
+              <div class="m-vals">${oursVals}</div>
+            </div>
+          </div>`;
+      }
+      const bCls = v.base.coll ? "m-base-coll" : "m-base-warn";
+      const bStatus = v.base.coll ? `✕ ${t("collision")}` : (v.base.freeze ? `⏸ ${t("freeze")}` : `${t("hb")} ${v.base.hb}`);
+      const bName = lang === "zh" ? v.base.nameZh : v.base.nameEn;
+      const bVals = `${t("pass")} ${v.base.pass} · ${t("hb")} ${v.base.hb} · U = ${v.base.u}`;
+      return `
+        <div class="metrics-strip">
+          <div class="m-box m-ours">
+            <div class="m-head"><span>PG-QRSAC (Ours)</span><span>✓ ${oursTag}</span></div>
+            <div class="m-vals">${oursVals}</div>
+          </div>
+          <div class="m-box ${bCls}">
+            <div class="m-head"><span>${bName}</span><span>${bStatus}</span></div>
+            <div class="m-vals">${bVals}</div>
+          </div>
+        </div>`;
+    }
+
+    function applyI18n() {
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+      document.getElementById("btn-zh").classList.toggle("active", lang === "zh");
+      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.getAttribute("data-i18n");
+        if (I18N[lang][k] !== undefined) el.textContent = I18N[lang][k];
+      });
+      renderFilters();
+      renderHeroMeta();
+      renderGallery();
+      if (currentModalIdx !== null) renderModalContent();
+    }
+
+    function setLang(next) {
+      lang = next;
+      const url = new URL(window.location.href);
+      url.searchParams.set("lang", lang);
+      window.history.replaceState({}, "", url);
+      applyI18n();
+    }
+
+    function selectHero(idx) {
+      currentHeroIdx = idx;
+      const v = VIDEOS[idx];
+      document.querySelectorAll(".hero-tab").forEach(btn => {
+        btn.classList.toggle("active", Number(btn.dataset.hero) === idx);
+      });
+      const hv = document.getElementById("heroVideo");
+      const rate = hv.playbackRate || 1.0;
+      hv.pause();
+      hv.poster = `posters/${v.poster}`;
+      hv.src = `videos/${v.file}`;
+      hv.load();
+      hv.playbackRate = rate;
+      hv.play().catch(() => {});
+      renderHeroMeta();
+    }
+
+    function renderHeroMeta() {
+      const v = VIDEOS[currentHeroIdx];
+      document.getElementById("heroCapTitle").textContent = lang === "zh" ? v.titleZh : v.titleEn;
+      document.getElementById("heroCapSub").textContent = lang === "zh" ? v.descZh : v.descEn;
+      document.getElementById("heroCapMetrics").innerHTML =
+        `<span class="badge badge-layout-a">✓ ${t("safePass")} · ${t("pass")} ${v.ours.pass} · ${t("hb")} ${v.ours.hb} · U = ${v.ours.u}</span>`;
+    }
+
+    function setHeroRate(rate) {
+      const hv = document.getElementById("heroVideo");
+      hv.playbackRate = rate;
+      document.querySelectorAll(".hero-controls .speed-btn:not(.modal-spd)").forEach(b => {
+        b.classList.toggle("active", Number(b.dataset.rate) === rate);
+      });
+    }
+
+    function renderFilters() {
+      const bar = document.getElementById("filterBar");
+      bar.innerHTML = GROUPS.map(g => {
+        const count = g === "all" ? VIDEOS.length : VIDEOS.filter(v => v.group === g).length;
+        return `<button class="filter-pill ${activeGroup === g ? "active" : ""}" onclick="setFilter('${g}')">
+          <span>${I18N[lang].cats[g]}</span>
+          <span class="filter-count">${count}</span>
+        </button>`;
+      }).join("");
+    }
+
+    function setFilter(g) {
+      activeGroup = g;
+      renderFilters();
+      renderGallery();
+    }
+
+    function renderGallery() {
+      const grid = document.getElementById("videoGrid");
+      const list = activeGroup === "all" ? VIDEOS : VIDEOS.filter(v => v.group === activeGroup);
+      grid.innerHTML = list.map(v => {
+        const realIdx = VIDEOS.indexOf(v);
+        const cat = lang === "zh" ? v.catZh : v.catEn;
+        const band = lang === "zh" ? v.bandZh : v.bandEn;
+        const title = lang === "zh" ? v.titleZh : v.titleEn;
+        const desc = lang === "zh" ? v.descZh : v.descEn;
+        const lTag = v.layout === "A" ? t("layoutA") : t("layoutB");
+        return `
+          <article class="v-card" data-idx="${realIdx}"
+                   onclick="openModal(${realIdx})"
+                   onmouseenter="startPreview(this, 'videos/${v.file}')"
+                   onmouseleave="stopPreview(this)">
+            <div class="v-thumb">
+              <img src="posters/${v.poster}" alt="${title}" loading="lazy" />
+              <video muted loop playsinline preload="none"></video>
+              <div class="v-thumb-overlay">
+                <div class="v-badges-top">
+                  <span class="badge ${v.layout === "A" ? "badge-layout-a" : "badge-cat"}">${cat}</span>
+                  <span class="badge badge-map">${v.map}</span>
+                </div>
+                <div class="v-badges-bottom">
+                  <span>${lTag} · ${band}</span>
+                  <span>HD · ${v.size}</span>
+                </div>
+              </div>
+              <div class="play-fab" aria-hidden="true"></div>
+            </div>
+            <div class="v-body">
+              <h3 class="v-title">${title}</h3>
+              <p class="v-desc">${desc}</p>
+              ${buildMetricsHtml(v)}
+            </div>
+          </article>`;
+      }).join("");
+    }
+
+    function startPreview(card, src) {
+      const vid = card.querySelector("video");
+      if (!vid) return;
+      if (!vid.src) vid.src = src;
+      card.classList.add("previewing");
+      vid.play().catch(() => {});
+    }
+
+    function stopPreview(card) {
+      const vid = card.querySelector("video");
+      card.classList.remove("previewing");
+      if (vid) {
+        vid.pause();
+        vid.currentTime = 0;
+      }
+    }
+
+    function openModal(idx) {
+      currentModalIdx = idx;
+      document.getElementById("modalBackdrop").classList.add("open");
+      document.body.style.overflow = "hidden";
+      document.getElementById("heroVideo").pause();
+      renderModalContent();
+      const v = VIDEOS[idx];
+      window.history.replaceState({}, "", `#video=${v.id}`);
+    }
+
+    function renderModalContent() {
+      const v = VIDEOS[currentModalIdx];
+      document.getElementById("modalTitle").textContent = lang === "zh" ? v.titleZh : v.titleEn;
+      document.getElementById("modalSub").textContent = lang === "zh" ? v.descZh : v.descEn;
+      document.getElementById("modalMetrics").innerHTML = buildMetricsHtml(v);
+      const dl = document.getElementById("modalDownload");
+      dl.href = `videos/${v.file}`;
+      dl.download = v.file;
+      const mv = document.getElementById("modalVideo");
+      if (!mv.src.endsWith(v.file)) {
+        mv.poster = `posters/${v.poster}`;
+        mv.src = `videos/${v.file}`;
+        mv.load();
+      }
+      mv.playbackRate = modalRate;
+      mv.play().catch(() => {});
+    }
+
+    function closeModal() {
+      currentModalIdx = null;
+      const mv = document.getElementById("modalVideo");
+      mv.pause();
+      document.getElementById("modalBackdrop").classList.remove("open");
+      document.body.style.overflow = "";
+      if (window.location.hash.startsWith("#video=")) {
+        window.history.replaceState({}, "", window.location.pathname + window.location.search);
+      }
+    }
+
+    function onBackdropClick(e) {
+      if (e.target.id === "modalBackdrop") closeModal();
+    }
+
+    function stepModal(delta) {
+      if (currentModalIdx === null) return;
+      currentModalIdx = (currentModalIdx + delta + VIDEOS.length) % VIDEOS.length;
+      renderModalContent();
+      window.history.replaceState({}, "", `#video=${VIDEOS[currentModalIdx].id}`);
+    }
+
+    function setModalRate(rate) {
+      modalRate = rate;
+      document.getElementById("modalVideo").playbackRate = rate;
+      document.querySelectorAll(".modal-spd").forEach(b => {
+        b.classList.toggle("active", Number(b.dataset.rate) === rate);
+      });
+    }
+
+    function copyShareLink() {
+      const url = window.location.href;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => showToast(t("copied"))).catch(() => showToast(url));
+      } else {
+        showToast(url);
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    document.addEventListener("keydown", e => {
+      if (currentModalIdx === null) return;
+      if (e.key === "Escape") closeModal();
+      else if (e.key === "ArrowRight") stepModal(1);
+      else if (e.key === "ArrowLeft") stepModal(-1);
+      else if (e.key === " ") {
+        e.preventDefault();
+        const mv = document.getElementById("modalVideo");
+        mv.paused ? mv.play() : mv.pause();
+      }
+    });
+
+    // Boot
+    applyI18n();
+    const m = window.location.hash.match(/^#video=(\d{2})$/);
+    if (m) {
+      const idx = VIDEOS.findIndex(v => v.id === m[1]);
+      if (idx >= 0) openModal(idx);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,366 @@
+{
+  "videos": [
+    {
+      "filename": "01_hero_main_contested_ours.mp4",
+      "layout": "A",
+      "cap": "main49_ours",
+      "category": "Hero Showcase",
+      "title": "PG-QRSAC + Continuous Safety Filter  \u00b7  Contested Urban Crossing",
+      "subtitle": "11-command risk-averse RL with online kinematic belief b(k), continuous safety cap u_cap, and smooth 5.4 s clearance (Town10HD_Opt)",
+      "claim": "Flagship smooth interaction: online belief updates, brief continuous filter activation, zero collision.",
+      "size_mb": 3.81,
+      "metrics": {
+        "ours": {
+          "arm": "agent_shielded",
+          "map": "Town10HD_Opt",
+          "band": "contested",
+          "collision": 0,
+          "hard_brake": 0.6000000000000001,
+          "comfort_utility": -7.200000000000001,
+          "pass_time": 5.4
+        }
+      }
+    },
+    {
+      "filename": "02_compare_comfort_vs_teacher5.mp4",
+      "layout": "B",
+      "cap_top": "main36_ours",
+      "cap_bot": "main36_pg5",
+      "category": "Surpassing Coarse Teacher",
+      "title": "Fine-Grained RL Surpasses Its Coarse 5-Command Game Teacher",
+      "subtitle": "Identical contested crossing (Town10HD_Opt): 11-cmd RL cuts hard braking in half (0.60 s vs 1.20 s) and improves utility",
+      "claim": "Boundary-preserving guidance lets the fine-grid RL policy outperform the 5-cmd game planner that guided its training.",
+      "size_mb": 6.57,
+      "metrics": {
+        "ours": {
+          "arm": "agent_shielded",
+          "map": "Town10HD_Opt",
+          "band": "contested",
+          "collision": 0,
+          "hard_brake": 0.6000000000000001,
+          "comfort_utility": -9.4,
+          "pass_time": 7.6000000000000005
+        },
+        "baseline": {
+          "arm": "Pure_Game",
+          "map": "Town10HD_Opt",
+          "band": "contested",
+          "collision": 0,
+          "hard_brake": 1.2,
+          "comfort_utility": -10.6,
+          "pass_time": 7.0,
+          "truncated_freeze": false
+        }
+      }
+    },
+    {
+      "filename": "03_compare_ours_vs_rule_contested.mp4",
+      "layout": "B",
+      "cap_top": "main36_ours",
+      "cap_bot": "main36_rule",
+      "category": "Interactive Negotiation vs Rules",
+      "title": "Interactive Game-Guided RL vs. TTC-Reactive Rule Baseline",
+      "subtitle": "Identical contested crossing: Ours negotiates cleanly while privileged TTC-Reactive freezes at the crosswalk",
+      "claim": "Eliminates overly conservative rule-based stop-and-freeze behavior in contested urban traffic.",
+      "size_mb": 6.75,
+      "metrics": {
+        "ours": {
+          "arm": "agent_shielded",
+          "map": "Town10HD_Opt",
+          "band": "contested",
+          "collision": 0,
+          "hard_brake": 0.6000000000000001,
+          "comfort_utility": -9.4,
+          "pass_time": 7.6000000000000005
+        },
+        "baseline": {
+          "arm": "Rule_Reactive",
+          "map": "Town10HD_Opt",
+          "band": "contested",
+          "collision": 0,
+          "hard_brake": 0.4,
+          "comfort_utility": -31.2,
+          "pass_time": null,
+          "truncated_freeze": true
+        }
+      }
+    },
+    {
+      "filename": "04_compare_filter_vs_unshielded_main.mp4",
+      "layout": "B",
+      "cap_top": "main49_ours",
+      "cap_bot": "main49_fast",
+      "category": "Why Runtime Filtering Is Required",
+      "title": "Continuous Safety Envelope Eliminates Rare Pre-Contact Tail Collisions",
+      "subtitle": "Identical boundary encounter: Standalone RL overestimates value on an unseen pre-contact state and collides; u_cap saves it smoothly",
+      "claim": "Explains why even calibrated distributional critics structurally require runtime chance-constrained speed filtering.",
+      "size_mb": 4.37,
+      "metrics": {
+        "ours": {
+          "arm": "agent_shielded",
+          "map": "Town10HD_Opt",
+          "band": "contested",
+          "collision": 0,
+          "hard_brake": 0.6000000000000001,
+          "comfort_utility": -7.200000000000001,
+          "pass_time": 5.4
+        },
+        "baseline": {
+          "arm": "agent_fast",
+          "map": "Town10HD_Opt",
+          "band": "contested",
+          "collision": 1,
+          "hard_brake": 0.0,
+          "comfort_utility": -80.0,
+          "pass_time": null,
+          "truncated_freeze": false
+        }
+      }
+    },
+    {
+      "filename": "05_compare_antifreeze_vs_teacher5.mp4",
+      "layout": "B",
+      "cap_top": "main49_ours",
+      "cap_bot": "main49_pg5",
+      "category": "Smooth Flow vs Deadlock",
+      "title": "Continuous Speed Envelope Prevents Coarse-Grid Deadlock Freezing",
+      "subtitle": "Identical contested scene: Ours clears smoothly in 5.4 s (0.60 s HB) whereas the coarse 5-cmd planner freezes (> 13 s, 1.80 s HB)",
+      "claim": "Continuous probability-interpolated speed cap restores 100% clearance where coarse grid actions freeze.",
+      "size_mb": 5.51,
+      "metrics": {
+        "ours": {
+          "arm": "agent_shielded",
+          "map": "Town10HD_Opt",
+          "band": "contested",
+          "collision": 0,
+          "hard_brake": 0.6000000000000001,
+          "comfort_utility": -7.200000000000001,
+          "pass_time": 5.4
+        },
+        "baseline": {
+          "arm": "Pure_Game",
+          "map": "Town10HD_Opt",
+          "band": "contested",
+          "collision": 0,
+          "hard_brake": 1.7999999999999998,
+          "comfort_utility": -35.4,
+          "pass_time": null,
+          "truncated_freeze": true
+        }
+      }
+    },
+    {
+      "filename": "06_hero_ghost_emergence_ours.mp4",
+      "layout": "A",
+      "cap": "ghost15_ours",
+      "category": "Sudden Curb-Emergence",
+      "title": "Zero-Shot Sudden Curb-Emergence (\"Ghost Probe\", 1.8 m Observation Gate)",
+      "subtitle": "Pedestrians stay unobserved until <= 1.8 m from lane edge; online belief spikes P(L0) and u_cap activates smoothly (Paper Fig. 1 & 3b)",
+      "claim": "Zero-shot transfer to sudden curb emergence with real-time kinematic belief adaptation and zero collision.",
+      "size_mb": 4.53,
+      "metrics": {
+        "ours": {
+          "arm": "agent_shielded",
+          "map": "Town10HD_Opt",
+          "band": "contested",
+          "collision": 0,
+          "hard_brake": 0.6000000000000001,
+          "comfort_utility": -8.0,
+          "pass_time": 6.2
+        }
+      }
+    },
+    {
+      "filename": "07_compare_ghost_emergence_filter.mp4",
+      "layout": "B",
+      "cap_top": "ghost39_ours",
+      "cap_bot": "ghost39_fast",
+      "category": "Sudden Emergence Safety",
+      "title": "Sudden Curb-Emergence (1.8 m Gate): Conjunctive Control vs. Standalone RL",
+      "subtitle": "Pedestrian pops out abruptly near lane edge: Standalone RL collides (U = -81.2), while Conjunctive PG-QRSAC + Filter clears safely",
+      "claim": "Demonstrates decisive zero-shot sudden-emergence safety of conjunctive control min(u_RL, u_cap).",
+      "size_mb": 4.71,
+      "metrics": {
+        "ours": {
+          "arm": "agent_shielded",
+          "map": "Town10HD_Opt",
+          "band": "car_favoured",
+          "collision": 0,
+          "hard_brake": 1.2,
+          "comfort_utility": -9.6,
+          "pass_time": 6.0
+        },
+        "baseline": {
+          "arm": "agent_fast",
+          "map": "Town10HD_Opt",
+          "band": "car_favoured",
+          "collision": 1,
+          "hard_brake": 0.4,
+          "comfort_utility": -81.2,
+          "pass_time": null,
+          "truncated_freeze": false
+        }
+      }
+    },
+    {
+      "filename": "08_compare_oof_pedestrians.mp4",
+      "layout": "B",
+      "cap_top": "oof7_ours",
+      "cap_bot": "oof7_fast",
+      "category": "Out-of-Family Robustness",
+      "title": "Zero-Shot Out-of-Family Pedestrians (No Approach Slowdown / Hesitators / Dashers)",
+      "subtitle": "Pedestrians break the in-family kinematic signature: Standalone RL collides while Filtered PG-QRSAC stays 0-collision",
+      "claim": "Zero-shot robustness when real pedestrians violate the behavioral family assumed during training.",
+      "size_mb": 7.4,
+      "metrics": {
+        "ours": {
+          "arm": "agent_shielded",
+          "map": "Town10HD_Opt",
+          "band": "walker_favoured",
+          "collision": 0,
+          "hard_brake": 1.7999999999999998,
+          "comfort_utility": -13.0,
+          "pass_time": 7.6000000000000005
+        },
+        "baseline": {
+          "arm": "agent_fast",
+          "map": "Town10HD_Opt",
+          "band": "walker_favoured",
+          "collision": 1,
+          "hard_brake": 1.2,
+          "comfort_utility": -83.6,
+          "pass_time": null,
+          "truncated_freeze": false
+        }
+      }
+    },
+    {
+      "filename": "09_compare_risk_averse_vs_filtered_sac.mp4",
+      "layout": "B",
+      "cap_top": "main65_ours",
+      "cap_bot": "main65_sac_sh",
+      "category": "Risk-Averse vs Risk-Neutral RL",
+      "title": "CVaR-15% PG-QRSAC vs. Risk-Neutral Discrete SAC Under Identical Filter",
+      "subtitle": "Even wrapped in the exact same continuous safety filter, risk-neutral SAC pushes into the boundary and collides; Ours clears in 2.6 s (0.00 s HB)",
+      "claim": "Proves the safety advantage of game-guided CVaR-15% risk aversion over unguided risk-neutral SAC.",
+      "size_mb": 3.75,
+      "metrics": {
+        "ours": {
+          "arm": "agent_shielded",
+          "map": "Town10HD_Opt",
+          "band": "car_favoured",
+          "collision": 0,
+          "hard_brake": 0.0,
+          "comfort_utility": -2.6,
+          "pass_time": 2.6
+        },
+        "baseline": {
+          "arm": "sac_shielded",
+          "map": "Town10HD_Opt",
+          "band": "car_favoured",
+          "collision": 1,
+          "hard_brake": 1.0,
+          "comfort_utility": -83.0,
+          "pass_time": null,
+          "truncated_freeze": false
+        }
+      }
+    },
+    {
+      "filename": "10_compare_obs_noise_vs_filtered_sac.mp4",
+      "layout": "B",
+      "cap_top": "noise65_ours",
+      "cap_bot": "noise65_sac_sh",
+      "category": "Observation Noise Robustness",
+      "title": "Zero-Shot Gaussian Sensor Noise (0.2 m Pos / 0.2 m/s Vel)",
+      "subtitle": "Cyan brackets & tethers visualize real-time sensor jitter: Filtered SAC collides under noise while Ours maintains safe clearance",
+      "claim": "Zero-shot resilience to perception noise without retraining.",
+      "size_mb": 3.72,
+      "metrics": {
+        "ours": {
+          "arm": "agent_shielded",
+          "map": "Town10HD_Opt",
+          "band": "car_favoured",
+          "collision": 0,
+          "hard_brake": 0.4,
+          "comfort_utility": -3.8000000000000003,
+          "pass_time": 2.6
+        },
+        "baseline": {
+          "arm": "sac_shielded",
+          "map": "Town10HD_Opt",
+          "band": "car_favoured",
+          "collision": 1,
+          "hard_brake": 1.2,
+          "comfort_utility": -83.6,
+          "pass_time": null,
+          "truncated_freeze": false
+        }
+      }
+    },
+    {
+      "filename": "11_multicity_town01_riverside.mp4",
+      "layout": "B",
+      "cap_top": "town01_ours",
+      "cap_bot": "town01_rule",
+      "category": "Cross-City Generalization",
+      "title": "Zero-Shot Cross-City Transfer: Town01 Riverside Residential",
+      "subtitle": "Exact same Town10HD-trained policy transferred zero-shot to Town01 polite 3-pedestrian street: smooth pass vs. TTC-Reactive freeze",
+      "claim": "Zero-shot generalization across distinct CARLA urban geometries and polite pedestrian populations.",
+      "size_mb": 3.9,
+      "metrics": {
+        "ours": {
+          "arm": "agent_shielded",
+          "map": "Town01",
+          "band": "contested",
+          "collision": 0,
+          "hard_brake": 0.6000000000000001,
+          "comfort_utility": -11.000000000000002,
+          "pass_time": 9.200000000000001
+        },
+        "baseline": {
+          "arm": "Rule_Reactive",
+          "map": "Town01",
+          "band": "contested",
+          "collision": 0,
+          "hard_brake": 0.8,
+          "comfort_utility": -32.4,
+          "pass_time": null,
+          "truncated_freeze": true
+        }
+      }
+    },
+    {
+      "filename": "12_multicity_town05_urban.mp4",
+      "layout": "B",
+      "cap_top": "town05_ours",
+      "cap_bot": "town05_rule",
+      "category": "Cross-City Generalization",
+      "title": "Zero-Shot Cross-City Transfer: Town05 Modern Urban District",
+      "subtitle": "Zero-shot transfer to Town05 mixed-type pedestrians: safe clearance (0 coll) vs. TTC-Reactive rule collision",
+      "claim": "Zero-shot cross-city transfer to Town05 outperforming privileged TTC rule references.",
+      "size_mb": 3.41,
+      "metrics": {
+        "ours": {
+          "arm": "agent_shielded",
+          "map": "Town05",
+          "band": "car_favoured",
+          "collision": 0,
+          "hard_brake": 1.0,
+          "comfort_utility": -11.6,
+          "pass_time": 8.6
+        },
+        "baseline": {
+          "arm": "Rule_Reactive",
+          "map": "Town05",
+          "band": "car_favoured",
+          "collision": 1,
+          "hard_brake": 0.8,
+          "comfort_utility": -82.4,
+          "pass_time": null,
+          "truncated_freeze": false
+        }
+      }
+    }
+  ]
+}
