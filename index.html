@@ -1078,7 +1078,7 @@
         navLegend: "Visual Guide",
         navGallery: "All 12 Videos",
         eyebrow: "CARLA 0.9.15 · Closed-Loop Dual-View AR Demonstrations",
-        heroTitle: "Boundary-Preserving Game-Guided Distributional RL for Safe Vehicle–Pedestrian Interaction",
+        heroTitle: "Game-Prior-Guided Distributional Reinforcement Learning With Boundary-Preserving Exploration for Safe Autonomous Driving",
         heroSub: "Pure-kinematics observations (zero privileged inputs) across 3 real CARLA cities and 4 zero-shot stress suites — showcased through synchronized Driver 3D AR, Top-Down BEV AR, and live belief/envelope telemetry.",
         stat1v: "12 Clips", stat1k: "1080p Dual-View AR",
         stat2v: "0 Collisions", stat2k: "Across All Featured Runs",
@@ -1333,7 +1333,10 @@
 
     const GROUPS = ["all", "deep", "teacher", "safety", "stress", "city"];
 
-    let lang = new URLSearchParams(window.location.search).get("lang") === "en" ? "en" : "zh";
+    const _urlLang = new URLSearchParams(window.location.search).get("lang");
+    let lang = (_urlLang === "en" || _urlLang === "zh")
+      ? _urlLang
+      : ((navigator.language || "zh").toLowerCase().startsWith("zh") ? "zh" : "en");
     let activeGroup = "all";
     let currentHeroIdx = 0;
     let currentModalIdx = null;
