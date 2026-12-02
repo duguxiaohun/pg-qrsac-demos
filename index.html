@@ -3,18 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PG-QRSAC · IEEE TNNLS Project & CARLA Dual-View Showcase</title>
-  <meta name="description" content="Game-Prior-Guided Distributional Reinforcement Learning for Safe Latent-Intent Vehicle–Pedestrian Interaction — IEEE TNNLS paper overview, Proposition 1 verification, 5-seed CARLA benchmarks, and 12 Full-HD dual-view AR demonstrations." />
-  <meta property="og:title" content="PG-QRSAC · Safe Latent-Intent Vehicle–Pedestrian Interaction" />
-  <meta property="og:description" content="Paper overview, Shield Blindness & Non-Monotonic Complementarity analysis, Proposition 1 sub-grid risk bound verification, 3D parked-vehicle LOS occlusion benchmarks, and 12 Full-HD CARLA dual-view demos." />
-  <meta property="og:image" content="posters/01_hero_main_contested_ours.jpg" />
+  <title>PG-QRSAC · CARLA Dual-View Simulation Gallery</title>
+  <meta name="description" content="Game-Prior-Guided Distributional Reinforcement Learning for Safe Latent-Intent Vehicle–Pedestrian Interaction — 15 Full-HD CARLA Dual-View AR demonstrations including 3D parked-vehicle LOS occlusion with ego sightline cone." />
+  <meta property="og:title" content="PG-QRSAC · Safe Latent-Intent Vehicle–Pedestrian Interaction Demos" />
+  <meta property="og:description" content="15 Full-HD dual-view (Driver 3D AR + Top-Down BEV AR with Ego LOS Sightline Cone) closed-loop CARLA demonstrations across 3D parked-vehicle occlusion, urban crossings, sudden curb-emergence, out-of-family pedestrians, sensor noise, and cross-city transfer." />
+  <meta property="og:image" content="posters/13_hero_vehicle_occlusion_ours.jpg" />
   <style>
     :root {
       --bg: #070b14;
       --bg-elev: #0d1424;
       --card: #111a2e;
       --card-hover: #16223b;
-      --surface-light: #f8fafc;
       --border: rgba(148, 163, 184, 0.16);
       --border-strong: rgba(148, 163, 184, 0.30);
       --text: #f1f5f9;
@@ -28,14 +27,11 @@
       --amber-soft: rgba(245, 158, 11, 0.14);
       --red: #ef4444;
       --red-soft: rgba(239, 68, 68, 0.15);
-      --indigo: #818cf8;
-      --indigo-soft: rgba(129, 140, 248, 0.14);
       --radius-lg: 18px;
       --radius-md: 12px;
       --radius-sm: 8px;
       --shadow-xl: 0 24px 64px rgba(0, 0, 0, 0.55);
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", "Microsoft YaHei", Roboto, sans-serif;
-      --font-serif: "Cambria Math", "STIX Two Math", Georgia, "Times New Roman", serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
     }
 
@@ -47,10 +43,9 @@
       background:
         radial-gradient(1200px 620px at 15% -10%, rgba(16, 185, 129, 0.10), transparent 60%),
         radial-gradient(1000px 520px at 85% -5%, rgba(34, 211, 238, 0.09), transparent 55%),
-        radial-gradient(900px 500px at 50% 42%, rgba(129, 140, 248, 0.05), transparent 60%),
         var(--bg);
       color: var(--text);
-      line-height: 1.58;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
       min-height: 100vh;
     }
@@ -64,7 +59,7 @@
       z-index: 40;
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      background: rgba(7, 11, 20, 0.84);
+      background: rgba(7, 11, 20, 0.82);
       border-bottom: 1px solid var(--border);
     }
 
@@ -85,7 +80,6 @@
       font-weight: 700;
       font-size: 15px;
       letter-spacing: 0.02em;
-      flex-shrink: 0;
     }
 
     .brand-dot {
@@ -107,21 +101,20 @@
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 10px;
     }
 
     .nav-link {
       font-size: 13px;
       color: var(--muted);
-      padding: 6px 11px;
+      padding: 6px 12px;
       border-radius: 999px;
       transition: all 0.18s ease;
-      white-space: nowrap;
     }
 
     .nav-link:hover {
       color: var(--text);
-      background: rgba(255, 255, 255, 0.07);
+      background: rgba(255, 255, 255, 0.06);
     }
 
     .lang-toggle {
@@ -130,7 +123,6 @@
       border: 1px solid var(--border-strong);
       border-radius: 999px;
       padding: 2px;
-      margin-left: 4px;
     }
 
     .lang-btn {
@@ -157,13 +149,11 @@
       padding: 0 24px;
     }
 
-    section {
-      scroll-margin-top: 72px;
-    }
+    section { scroll-margin-top: 72px; }
 
     /* Hero Section */
     .hero {
-      padding: 42px 0 24px;
+      padding: 40px 0 24px;
       text-align: center;
     }
 
@@ -188,40 +178,17 @@
       font-weight: 800;
       line-height: 1.18;
       letter-spacing: -0.02em;
-      max-width: 1080px;
+      max-width: 1060px;
       margin: 0 auto 14px;
       background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    .authors-block {
-      margin: 0 auto 16px;
-      font-size: 14px;
-      color: #cbd5e1;
-    }
-
-    .authors-names {
-      font-weight: 600;
-      letter-spacing: 0.01em;
-    }
-
-    .authors-names sup {
-      color: var(--cyan);
-      font-size: 10px;
-      margin-left: 1px;
-    }
-
-    .authors-affil {
-      font-size: 12.5px;
-      color: var(--muted);
-      margin-top: 3px;
-    }
-
     .hero-sub {
-      font-size: clamp(14px, 1.25vw, 16px);
+      font-size: clamp(14px, 1.3vw, 16.5px);
       color: var(--muted);
-      max-width: 880px;
+      max-width: 860px;
       margin: 0 auto 22px;
     }
 
@@ -239,7 +206,7 @@
       gap: 8px;
       padding: 7px 14px;
       border-radius: 999px;
-      background: rgba(17, 26, 46, 0.88);
+      background: rgba(17, 26, 46, 0.85);
       border: 1px solid var(--border);
       font-size: 13px;
       color: #e2e8f0;
@@ -251,7 +218,6 @@
       font-weight: 700;
     }
 
-    .stat-pill.cyan strong { color: var(--cyan); }
     .stat-pill.amber strong { color: var(--amber); }
 
     /* Featured Hero Theater */
@@ -312,6 +278,17 @@
       padding: 2px 6px;
       border-radius: 6px;
       background: rgba(255, 255, 255, 0.08);
+    }
+
+    .tab-new {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.22);
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      color: #fcd34d;
     }
 
     .hero-controls {
@@ -392,7 +369,7 @@
 
     /* Visual AR Legend */
     .legend-section {
-      padding: 20px 0 8px;
+      padding: 24px 0 10px;
     }
 
     .legend-grid {
@@ -413,7 +390,7 @@
 
     .legend-swatch {
       width: 12px;
-      height: 36px;
+      height: 38px;
       border-radius: 6px;
       flex-shrink: 0;
       margin-top: 2px;
@@ -421,7 +398,7 @@
 
     .sw-corridor { background: linear-gradient(180deg, var(--emerald), var(--amber), var(--red)); }
     .sw-belief { background: linear-gradient(180deg, #2dd4bf, var(--amber), var(--red)); }
-    .sw-gate { background: repeating-linear-gradient(180deg, var(--amber) 0 6px, transparent 6px 10px); border: 1px solid rgba(245, 158, 11, 0.5); }
+    .sw-los { background: linear-gradient(180deg, #38bdf8, var(--amber), var(--red)); }
     .sw-noise { background: linear-gradient(180deg, var(--cyan), rgba(34, 211, 238, 0.25)); }
 
     .legend-card h4 {
@@ -437,22 +414,9 @@
       line-height: 1.45;
     }
 
-    /* Section Generic Headers */
-    .content-section {
-      padding: 52px 0 12px;
-    }
-
-    .section-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--cyan);
-      margin-bottom: 8px;
+    /* Gallery Section */
+    .gallery-section {
+      padding: 36px 0 72px;
     }
 
     .section-header {
@@ -461,509 +425,19 @@
       align-items: flex-end;
       justify-content: space-between;
       gap: 16px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .section-header h2 {
-      font-size: clamp(21px, 2.3vw, 29px);
+      font-size: clamp(20px, 2.2vw, 28px);
       font-weight: 800;
       letter-spacing: -0.015em;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .section-header p {
       font-size: 14px;
       color: var(--muted);
-      max-width: 820px;
-    }
-
-    /* Mechanism & 2-Layer Innovation Cards */
-    .pillars-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-      margin-bottom: 22px;
-    }
-
-    .pillar-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 20px 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .pillar-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-    }
-
-    .pillar-amber::before { background: linear-gradient(90deg, var(--amber), var(--red)); }
-    .pillar-cyan::before { background: linear-gradient(90deg, var(--cyan), var(--indigo)); }
-    .pillar-emerald::before { background: linear-gradient(90deg, var(--emerald), var(--cyan)); }
-
-    .pillar-tag {
-      display: inline-flex;
-      align-self: flex-start;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      letter-spacing: 0.03em;
-    }
-
-    .pillar-amber .pillar-tag { background: var(--amber-soft); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
-    .pillar-cyan .pillar-tag { background: var(--cyan-soft); color: #67e8f9; border: 1px solid rgba(34, 211, 238, 0.35); }
-    .pillar-emerald .pillar-tag { background: var(--emerald-soft); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
-
-    .pillar-card h3 {
-      font-size: 16.5px;
-      font-weight: 750;
-      line-height: 1.32;
-      color: var(--text);
-    }
-
-    .pillar-card p {
-      font-size: 13.5px;
-      color: var(--muted);
-      line-height: 1.56;
-    }
-
-    .pillar-metric {
-      margin-top: auto;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-    }
-
-    .mini-chip {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border);
-      color: #e2e8f0;
-      padding: 4px 8px;
-      border-radius: 7px;
-    }
-
-    .mini-chip strong { color: var(--emerald); }
-    .pillar-amber .mini-chip strong { color: #fcd34d; }
-    .pillar-cyan .mini-chip strong { color: var(--cyan); }
-
-    /* Paper Figure Cards (Clean Light Canvas for Publication Figures) */
-    .figure-card {
-      background: var(--bg-elev);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-lg);
-      padding: 16px;
-      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.35);
-    }
-
-    .figure-canvas {
-      background: #ffffff;
-      border-radius: var(--radius-md);
-      padding: 12px;
-      cursor: zoom-in;
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .figure-canvas:hover {
-      box-shadow: 0 0 0 2px var(--cyan);
-    }
-
-    .figure-canvas img {
-      width: 100%;
-      height: auto;
-      display: block;
-      border-radius: 6px;
-    }
-
-    .zoom-hint {
-      position: absolute;
-      right: 12px;
-      bottom: 12px;
-      background: rgba(7, 11, 20, 0.78);
-      color: #e2e8f0;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-      backdrop-filter: blur(6px);
-      pointer-events: none;
-    }
-
-    .figure-caption {
-      margin-top: 12px;
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.55;
-      padding: 0 4px;
-    }
-
-    .figure-caption strong {
-      color: var(--text);
-    }
-
-    /* Theory Section: Proposition 1 + SVG Chart */
-    .theory-grid {
-      display: grid;
-      grid-template-columns: 1.08fr 0.92fr;
-      gap: 18px;
-      margin-bottom: 20px;
-      align-items: stretch;
-    }
-
-    .prop-box {
-      background: linear-gradient(160deg, rgba(17, 26, 46, 0.96), rgba(13, 20, 36, 0.96));
-      border: 1px solid rgba(16, 185, 129, 0.32);
-      border-radius: var(--radius-lg);
-      padding: 22px 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .prop-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .prop-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #6ee7b7;
-      background: var(--emerald-soft);
-      border: 1px solid rgba(16, 185, 129, 0.40);
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    .prop-box h3 {
-      font-size: 18px;
-      font-weight: 780;
-      color: var(--text);
-      line-height: 1.3;
-    }
-
-    .eq-block {
-      background: rgba(7, 11, 20, 0.72);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--emerald);
-      border-radius: 10px;
-      padding: 12px 15px;
-      overflow-x: auto;
-    }
-
-    .eq-block.warn { border-left-color: var(--amber); }
-    .eq-block.cyan { border-left-color: var(--cyan); }
-
-    .eq-label {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 6px;
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .eq-label span:last-child {
-      font-family: var(--font-mono);
-      color: var(--dim);
-    }
-
-    .eq-math {
-      font-family: var(--font-serif);
-      font-size: 16.5px;
-      color: #f8fafc;
-      letter-spacing: 0.01em;
-      white-space: nowrap;
-    }
-
-    .eq-math i { font-style: italic; }
-    .eq-math sub, .eq-math sup { font-size: 72%; }
-    .eq-frac {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      vertical-align: middle;
-      margin: 0 3px;
-      font-size: 86%;
-      line-height: 1.15;
-    }
-    .eq-frac > span:first-child { border-bottom: 1px solid #cbd5e1; padding: 0 3px 1px; }
-    .eq-frac > span:last-child { padding: 1px 3px 0; }
-
-    .eq-note {
-      font-size: 12.5px;
-      color: var(--muted);
-      margin-top: 6px;
-      line-height: 1.5;
-    }
-
-    /* Parabolic Verification Chart Card */
-    .chart-card {
-      background: var(--card);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-lg);
-      padding: 20px 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .chart-card h3 {
-      font-size: 16.5px;
-      font-weight: 750;
-      color: var(--text);
-    }
-
-    .chart-card .chart-sub {
-      font-size: 13px;
-      color: var(--muted);
-      margin-top: 3px;
-    }
-
-    .svg-wrap {
-      background: rgba(7, 11, 20, 0.72);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 10px 8px 6px;
-    }
-
-    .svg-wrap svg {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    .bin-pills {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 8px;
-    }
-
-    .bin-pill {
-      background: rgba(7, 11, 20, 0.65);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 7px 8px;
-      text-align: center;
-      font-family: var(--font-mono);
-    }
-
-    .bin-pill .bp-q { font-size: 10.5px; color: var(--muted); }
-    .bin-pill .bp-v { font-size: 12px; font-weight: 700; color: var(--emerald); margin-top: 2px; }
-    .bin-pill .bp-b { font-size: 10.5px; color: #67e8f9; }
-
-    /* Benchmark Tabs & Tables */
-    .bench-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-
-    .bench-tab {
-      border: 1px solid var(--border);
-      background: var(--bg-elev);
-      color: var(--muted);
-      padding: 9px 16px;
-      border-radius: 11px;
-      font-size: 13px;
-      font-weight: 650;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .bench-tab:hover {
-      color: var(--text);
-      border-color: var(--border-strong);
-    }
-
-    .bench-tab.active {
-      background: rgba(16, 185, 129, 0.16);
-      border-color: rgba(16, 185, 129, 0.55);
-      color: #ecfdf5;
-    }
-
-    .bench-panel {
-      display: none;
-    }
-
-    .bench-panel.active {
-      display: block;
-    }
-
-    .table-card {
-      background: var(--card);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-lg);
-      padding: 18px 20px;
-      margin-bottom: 18px;
-      overflow-x: auto;
-    }
-
-    .table-head-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .table-head-row h3 {
-      font-size: 16px;
-      font-weight: 750;
-      color: var(--text);
-    }
-
-    .table-tag {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--cyan);
-      background: var(--cyan-soft);
-      border: 1px solid rgba(34, 211, 238, 0.30);
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-
-    .data-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-      min-width: 680px;
-    }
-
-    .data-table th {
-      text-align: left;
-      padding: 10px 12px;
-      color: var(--muted);
-      font-weight: 650;
-      font-size: 12px;
-      border-bottom: 1px solid var(--border-strong);
-      white-space: nowrap;
-    }
-
-    .data-table th.num, .data-table td.num {
-      text-align: right;
-      font-family: var(--font-mono);
-    }
-
-    .data-table td {
-      padding: 10px 12px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.10);
-      color: #e2e8f0;
-      vertical-align: middle;
-    }
-
-    .data-table tr:last-child td {
-      border-bottom: none;
-    }
-
-    .data-table tr.row-ours {
-      background: rgba(16, 185, 129, 0.11);
-    }
-
-    .data-table tr.row-ours td {
-      color: #ecfdf5;
-      font-weight: 700;
-    }
-
-    .data-table tr.row-sep td {
-      padding-top: 12px;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--cyan);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      background: rgba(34, 211, 238, 0.04);
-    }
-
-    .pill-good {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--emerald-soft);
-      color: #6ee7b7;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .pill-bad {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--red-soft);
-      color: #fca5a5;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .pill-warn {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--amber-soft);
-      color: #fcd34d;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .table-footnote {
-      margin-top: 12px;
-      padding: 10px 14px;
-      background: rgba(7, 11, 20, 0.58);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 12.5px;
-      color: var(--muted);
-      line-height: 1.55;
-    }
-
-    .table-footnote strong { color: #e2e8f0; }
-
-    .dual-tables-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .dual-figs-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-      margin-top: 6px;
-    }
-
-    /* Gallery Section */
-    .gallery-section {
-      padding: 46px 0 42px;
     }
 
     /* Filter Tabs */
@@ -971,7 +445,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
     }
 
     .filter-pill {
@@ -1025,9 +499,13 @@
       cursor: pointer;
     }
 
+    .v-card.v-card-new {
+      border-color: rgba(245, 158, 11, 0.34);
+    }
+
     .v-card:hover {
       transform: translateY(-3px);
-      border-color: rgba(34, 211, 238, 0.42);
+      border-color: rgba(34, 211, 238, 0.48);
       box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
     }
 
@@ -1055,9 +533,7 @@
       pointer-events: none;
     }
 
-    .v-card.previewing .v-thumb video {
-      opacity: 1;
-    }
+    .v-card.previewing .v-thumb video { opacity: 1; }
 
     .v-thumb-overlay {
       position: absolute;
@@ -1094,6 +570,12 @@
       background: rgba(15, 23, 42, 0.82);
       border: 1px solid rgba(148, 163, 184, 0.30);
       color: #e2e8f0;
+    }
+
+    .badge-occ {
+      background: rgba(120, 42, 15, 0.88);
+      border: 1px solid rgba(245, 158, 11, 0.65);
+      color: #fef3c7;
     }
 
     .badge-map {
@@ -1141,9 +623,7 @@
       border-color: #ffffff;
     }
 
-    .v-card.previewing .play-fab {
-      opacity: 0.22;
-    }
+    .v-card.previewing .play-fab { opacity: 0.22; }
 
     .v-badges-bottom {
       display: flex;
@@ -1184,9 +664,7 @@
       gap: 8px;
     }
 
-    .metrics-strip.single {
-      grid-template-columns: 1fr;
-    }
+    .metrics-strip.single { grid-template-columns: 1fr; }
 
     .m-box {
       border-radius: 10px;
@@ -1232,45 +710,7 @@
       text-overflow: ellipsis;
     }
 
-    /* Citation Block */
-    .cite-section {
-      padding: 12px 0 48px;
-    }
-
-    .cite-card {
-      background: var(--bg-elev);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-lg);
-      padding: 18px 22px;
-    }
-
-    .cite-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 10px;
-    }
-
-    .cite-top h3 {
-      font-size: 15px;
-      font-weight: 750;
-    }
-
-    .cite-pre {
-      background: rgba(4, 7, 13, 0.85);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px 16px;
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      color: #cbd5e1;
-      overflow-x: auto;
-      line-height: 1.55;
-      white-space: pre;
-    }
-
-    /* Lightbox Modals (Video & Image) */
+    /* Lightbox Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1284,9 +724,7 @@
       padding: 20px;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal-dialog {
       width: min(1240px, 100%);
@@ -1307,17 +745,8 @@
       margin-bottom: 12px;
     }
 
-    .modal-header h3 {
-      font-size: 18px;
-      font-weight: 750;
-      line-height: 1.3;
-    }
-
-    .modal-header p {
-      font-size: 13px;
-      color: var(--muted);
-      margin-top: 3px;
-    }
+    .modal-header h3 { font-size: 18px; font-weight: 750; line-height: 1.3; }
+    .modal-header p { font-size: 13px; color: var(--muted); margin-top: 3px; }
 
     .modal-toolbar {
       display: flex;
@@ -1373,25 +802,7 @@
       border-color: var(--cyan);
     }
 
-    .modal-metrics {
-      margin-top: 12px;
-    }
-
-    .img-modal-body {
-      background: #ffffff;
-      border-radius: var(--radius-md);
-      padding: 12px;
-      text-align: center;
-    }
-
-    .img-modal-body img {
-      max-width: 100%;
-      max-height: 76vh;
-      width: auto;
-      height: auto;
-      display: inline-block;
-      border-radius: 6px;
-    }
+    .modal-metrics { margin-top: 12px; }
 
     /* Footer */
     footer {
@@ -1428,12 +839,6 @@
     }
 
     /* Responsive */
-    @media (max-width: 1120px) {
-      .pillars-grid { grid-template-columns: 1fr; }
-      .theory-grid { grid-template-columns: 1fr; }
-      .dual-tables-grid, .dual-figs-grid { grid-template-columns: 1fr; }
-    }
-
     @media (max-width: 1024px) {
       .legend-grid { grid-template-columns: repeat(2, 1fr); }
     }
@@ -1442,7 +847,6 @@
       .video-grid { grid-template-columns: 1fr; }
       .brand-sub, .nav-link { display: none; }
       .metrics-strip { grid-template-columns: 1fr; }
-      .bin-pills { grid-template-columns: repeat(2, 1fr); }
     }
 
     @media (max-width: 540px) {
@@ -1458,14 +862,12 @@
       <div class="brand">
         <span class="brand-dot"></span>
         <span>PG-QRSAC</span>
-        <span class="brand-sub" data-i18n="navSub">IEEE TNNLS · 论文与双视角仿真展示</span>
+        <span class="brand-sub" data-i18n="navSub">CARLA 双视角增强仿真展示</span>
       </div>
       <div class="nav-actions">
         <a class="nav-link" href="#featured" data-i18n="navFeatured">旗舰演示</a>
-        <a class="nav-link" href="#method" data-i18n="navMethod">机理与架构</a>
-        <a class="nav-link" href="#theory" data-i18n="navTheory">命题与验证</a>
-        <a class="nav-link" href="#results" data-i18n="navResults">5 种子基准</a>
-        <a class="nav-link" href="#gallery" data-i18n="navGallery">全部 12 支视频</a>
+        <a class="nav-link" href="#legend" data-i18n="navLegend">可视化图例</a>
+        <a class="nav-link" href="#gallery" data-i18n="navGallery">全部 15 支视频</a>
         <div class="lang-toggle" role="group" aria-label="Language">
           <button class="lang-btn active" id="btn-zh" onclick="setLang('zh')">中文</button>
           <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
@@ -1477,35 +879,35 @@
   <main class="container">
     <!-- Hero Section -->
     <section class="hero" id="featured">
-      <div class="eyebrow" data-i18n="eyebrow">IEEE TNNLS · CARLA 0.9.15 闭环双视角仿真与论文主页</div>
+      <div class="eyebrow" data-i18n="eyebrow">CARLA 0.9.15 · 闭环双视角增强仿真视频集</div>
       <h1 data-i18n="heroTitle">面向隐意图安全人车交互的博弈先验引导分布强化学习</h1>
-      <div class="authors-block">
-        <div class="authors-names" data-i18n="authorsNames">刘东昂<sup>1</sup> · 王志东<sup>2</sup> · 胡川<sup>1*</sup></div>
-        <div class="authors-affil" data-i18n="authorsAffil"><sup>1</sup> 上海交通大学 机械与动力工程学院 &nbsp;·&nbsp; <sup>2</sup> 南洋理工大学 机械与宇航工程学院 / 计算与数据科学学院</div>
-      </div>
       <p class="hero-sub" data-i18n="heroSub">
-        严格基于视线判定（LOS）纯运动学观测（零合成注视、零特权标签），揭示“护盾失明 + 非单调安全集互补”耦合机理，以线性博弈先验、撤盾分布式课程与亚网格连续速度包络（唯一 Proposition 1）统一三嵌套时间尺度，在 5 种子 675 局主场景/突现零碰撞并通过 3D 停靠遮挡车“鬼探头”零样本极限验证。
+        严格基于视线判定（LOS）纯运动学观测（零特权标签），在 3 座真实 CARLA 城市与 5 类零样本压测场景下，以「车辆主视角 3D AR + 俯视 BEV 视野扇区与遮挡盲区 AR + 实时认知信念与安全包络仪表盘」直观呈现 PG-QRSAC 的安全平滑决策优势。
       </p>
 
       <div class="stats-row">
-        <div class="stat-pill"><strong data-i18n="stat1v">0 / 450</strong> <span data-i18n="stat1k">主场景碰撞 (100% 通行)</span></div>
-        <div class="stat-pill"><strong data-i18n="stat2v">0 / 225</strong> <span data-i18n="stat2k">1.8 m 突现唯一零碰撞</span></div>
-        <div class="stat-pill cyan"><strong data-i18n="stat3v">0.4% (1/225)</strong> <span data-i18n="stat3k">3D 遮挡车鬼探头零样本</span></div>
-        <div class="stat-pill amber"><strong data-i18n="stat4v">4 / 4 区间</strong> <span data-i18n="stat4k">Proposition 1 抛物线上界实证</span></div>
-        <div class="stat-pill"><strong data-i18n="stat5v">12 支 1080p</strong> <span data-i18n="stat5k">3 城闭环双视角 AR 视频</span></div>
+        <div class="stat-pill"><strong data-i18n="stat1v">15 支</strong> <span data-i18n="stat1k">1080p 双视角仿真</span></div>
+        <div class="stat-pill amber"><strong data-i18n="stat2v">3D 车遮挡 + 视线角</strong> <span data-i18n="stat2k">物理 LOS 盲区鬼探头</span></div>
+        <div class="stat-pill"><strong data-i18n="stat3v">0 碰撞</strong> <span data-i18n="stat3k">全部我方演示闭环通过</span></div>
+        <div class="stat-pill"><strong data-i18n="stat4v">3 座城市</strong> <span data-i18n="stat4k">Town10HD · Town01 · Town05</span></div>
       </div>
 
-      <!-- Dual Hero Featured Theater -->
+      <!-- Tri-Tab Hero Featured Theater -->
       <div class="hero-theater">
         <div class="theater-topbar">
           <div class="hero-tabs">
             <button class="hero-tab active" data-hero="0" onclick="selectHero(0)">
+              <span class="tab-badge">13</span>
+              <span data-i18n="heroTabOcc">3D 停靠车遮挡“鬼探头”+ 视线角</span>
+              <span class="tab-new">NEW</span>
+            </button>
+            <button class="hero-tab" data-hero="3" onclick="selectHero(3)">
               <span class="tab-badge">01</span>
               <span data-i18n="heroTab1">主场景·争夺路口深度剖析</span>
             </button>
-            <button class="hero-tab" data-hero="5" onclick="selectHero(5)">
+            <button class="hero-tab" data-hero="8" onclick="selectHero(8)">
               <span class="tab-badge">06</span>
-              <span data-i18n="heroTab2">1.8 m 突现“鬼探头”深度剖析</span>
+              <span data-i18n="heroTab2">1.8 m 突现门控深度剖析</span>
             </button>
           </div>
           <div class="hero-controls">
@@ -1520,8 +922,8 @@
 
         <div class="video-frame">
           <video id="heroVideo" controls autoplay muted loop playsinline preload="metadata"
-                 poster="posters/01_hero_main_contested_ours.jpg">
-            <source src="videos/01_hero_main_contested_ours.mp4" type="video/mp4" />
+                 poster="posters/13_hero_vehicle_occlusion_ours.jpg">
+            <source src="videos/13_hero_vehicle_occlusion_ours.mp4" type="video/mp4" />
           </video>
         </div>
 
@@ -1539,6 +941,13 @@
     <section class="legend-section" id="legend">
       <div class="legend-grid">
         <div class="legend-card">
+          <div class="legend-swatch sw-los"></div>
+          <div>
+            <h4 data-i18n="leg3t">自车视野角 &amp; 3D 停靠车遮挡盲区</h4>
+            <p data-i18n="leg3d">青色扇区标示自车前向视野角（±42° FOV），红/琥珀色阴影扇区为停靠厢式车后方的精确几何视线（LOS）盲区；行人走出车头脱离遮挡瞬间触发 LOS CLEARED! 脉冲。</p>
+          </div>
+        </div>
+        <div class="legend-card">
           <div class="legend-swatch sw-corridor"></div>
           <div>
             <h4 data-i18n="leg1t">动态安全包络色带</h4>
@@ -1549,14 +958,7 @@
           <div class="legend-swatch sw-belief"></div>
           <div>
             <h4 data-i18n="leg2t">行人在线认知信念 P(L₀)</h4>
-            <p data-i18n="leg2d">3D 框与俯视光环随纯运动学 Fixed-Share 信念实时变色：青绿（礼让 L₁）→ 琥珀（不确定）→ 橙红（高风险不礼让 L₀）。</p>
-          </div>
-        </div>
-        <div class="legend-card">
-          <div class="legend-swatch sw-gate"></div>
-          <div>
-            <h4 data-i18n="leg3t">视线判定（LOS）与突现门控</h4>
-            <p data-i18n="leg3d">POMDP 观测以几何射线视线可见性为前提：常规无遮挡全员可见，零样本压测切换为 1.8 m 门控或 3D 停靠遮挡车“鬼探头”。</p>
+            <p data-i18n="leg2d">3D 框与俯视光环随纯运动学在线推断实时变色：青绿（礼让 L₁）→ 琥珀（不确定）→ 橙红（高风险不礼让 L₀）。</p>
           </div>
         </div>
         <div class="legend-card">
@@ -1569,711 +971,11 @@
       </div>
     </section>
 
-    <!-- Section 2: Core Mechanism Discovery & 2 Structural Innovation Layers -->
-    <section class="content-section" id="method">
-      <div class="section-kicker" data-i18n="secMethodKicker">01 · CORE MECHANISM & ARCHITECTURE</div>
-      <div class="section-header">
-        <div>
-          <h2 data-i18n="secMethodTitle">一个耦合机理发现 + 两层结构创新</h2>
-          <p data-i18n="secMethodSub">
-            为什么仅靠模仿博弈规划器或全程套安全护盾都会在边界失效？我们从经验回放的盲区与安全动作集的非单调结构出发，在视界、回合、控制步三个嵌套时间尺度协同构建 PG-QRSAC。
-          </p>
-        </div>
-      </div>
-
-      <div class="pillars-grid">
-        <!-- Core Mechanism Discovery -->
-        <article class="pillar-card pillar-amber">
-          <span class="pillar-tag" data-i18n="p0Tag">核心机理发现 · MECHANISM</span>
-          <h3 data-i18n="p0Title">护盾失明（Shield Blindness）与非单调安全集互补</h3>
-          <p data-i18n="p0Desc">
-            训练期全程开启安全护盾会阻断危险样本进入回放池，导致评论家在撞前一步严重乐观（+49.60，与冻结 DAgger +49.79 几乎一致），一旦裸跑或遇 3D 遮挡突现便雪崩（33.3% 碰撞）。另一方面，在 3.43% 的通行步（46 步）中，停等（u=0）与抢先通过（u=1）均安全而中间车速会相撞——此时任何上限滤波器都会令 u_cap = 1 而放行危险中速，唯有经过尾部校准的 CVaR 策略才能规避该安全缺口。
-          </p>
-          <div class="pillar-metric">
-            <span class="mini-chip" data-i18n-html="p0m1">护盾失明 <strong>+49.60</strong></span>
-            <span class="mini-chip" data-i18n-html="p0m2">非单调步 <strong>3.43% (46步)</strong></span>
-            <span class="mini-chip" data-i18n-html="p0m3">3D 遮挡裸跑 <strong>33.3% 撞</strong></span>
-          </div>
-        </article>
-
-        <!-- Layer I -->
-        <article class="pillar-card pillar-cyan">
-          <span class="pillar-tag" data-i18n="p1Tag">创新层 I · 视界尺度</span>
-          <h3 data-i18n="p1Title">物理单智能体解耦的线性博弈先验</h3>
-          <p data-i18n="p1Desc">
-            基于冻结纯物理单智能体动力学 TypedDynamics，分别推演自车 |U_E| 个候选速档与 N 名行人的 2N 条反事实轨迹，将联合前向推演复杂度压缩至严格线性 O(|U_E| + 2N)。通过碰撞–礼让结构解耦，构建 L₀/L₁/L₂ 认知层次最优响应矩阵，输出满足机会约束的玻尔兹曼博弈先验 μ^plan，同时在训练前即可独立验明 RL 奖励权重的合理性。
-          </p>
-          <div class="pillar-metric">
-            <span class="mini-chip" data-i18n-html="p1m1">推演复杂度 <strong>O(|U_E|+2N)</strong></span>
-            <span class="mini-chip" data-i18n-html="p1m2">层次认知 <strong>L₀ / L₁ / L₂</strong></span>
-            <span class="mini-chip" data-i18n-html="p1m3">纯运动学 <strong>零合成注视 g_t</strong></span>
-          </div>
-        </article>
-
-        <!-- Layer II -->
-        <article class="pillar-card pillar-emerald">
-          <span class="pillar-tag" data-i18n="p2Tag">创新层 II · 回合与控制步尺度</span>
-          <h3 data-i18n="p2Title">撤盾分布式课程 + 亚网格连续速度包络</h3>
-          <p data-i18n="p2Desc">
-            三阶段课程在阶段 3 主动撤除训练护盾并退火 KL 先验权重 β_e，让双头 32 分位 QR-TD 评论家直面真实尾部风险，将撞前乐观偏差砍半（+49.60 → +24.92）。部署时采用联合执行 u_t = min(u_π, u_cap)：11 档细粒度 CVaR-15% 策略负责非单调抢行剪枝与平滑加减速，概率插值连续上限 u_cap = u_safe + ζ·P_safe(u⁺) 填补粗网格台阶，彻底消除死锁冻结。
-          </p>
-          <div class="pillar-metric">
-            <span class="mini-chip" data-i18n-html="p2m1">乐观降幅 <strong>−24.7 (~50%)</strong></span>
-            <span class="mini-chip" data-i18n-html="p2m2">联合控制 <strong>min(u_π, u_cap)</strong></span>
-            <span class="mini-chip" data-i18n-html="p2m3">粗网格死锁 <strong>0% 超时</strong></span>
-          </div>
-        </article>
-      </div>
-
-      <!-- Architecture Figure Card -->
-      <div class="figure-card">
-        <div class="figure-canvas" onclick="openImgModal('figures/fig2_framework_v2.png', t('fig2CapTitle'), t('fig2CapDesc'))">
-          <img src="figures/fig2_framework_v2.png" alt="PG-QRSAC Three-Timescale Architecture Diagram" loading="lazy" />
-          <span class="zoom-hint" data-i18n="zoomHint">点击放大高清图</span>
-        </div>
-        <p class="figure-caption" data-i18n-html="fig2CaptionHtml">
-          <strong>Fig. 2 · PG-QRSAC 三嵌套时间尺度框架与 LOS POMDP 观测边界：</strong>
-          左侧为基于视线几何可见性（LOS）的隐意图人车交互 POMDP（常规训练无物理遮挡故全部靠近行人可见；零样本压测中引入 1.8 m 门控与 3D 停靠遮挡车）。右侧在视界尺度通过冻结单智能体前推构造线性博弈先验，在回合尺度通过三阶段撤盾课程校准双分位 CVaR 评论家，在步级通过 Fixed-Share 信念与概率插值速度包络 <code>u_cap</code>（Proposition 1）实现安全平滑闭环控制。
-        </p>
-      </div>
-    </section>
-
-    <!-- Section 3: Unique Theoretical Guarantee (Proposition 1) & Empirical Verification -->
-    <section class="content-section" id="theory">
-      <div class="section-kicker" data-i18n="secTheoryKicker">02 · THEORETICAL GUARANTEE & EMPIRICAL VERIFICATION</div>
-      <div class="section-header">
-        <div>
-          <h2 data-i18n="secTheoryTitle">全文唯一形式化定理（Proposition 1）与闭环逐区间实证</h2>
-          <p data-i18n="secTheorySub">
-            拒绝堆砌脱离实验的纯数学命题：全文仅保留一个严格可证且逐项落地 CARLA 数据的统一命题，精确刻画亚网格连续插值的风险上界、外推相变阈值以及非单调安全集的互补下界。
-          </p>
-        </div>
-      </div>
-
-      <div class="theory-grid">
-        <!-- Left: Proposition 1 Formal Statement -->
-        <div class="prop-box">
-          <div class="prop-head">
-            <span class="prop-badge" data-i18n="propBadge">PROPOSITION 1 · UNIFIED BOUND</span>
-            <span class="mini-chip" data-i18n="propParams">δ = 0.05 · Δu_grid = 0.5 · ζ = 0.42</span>
-          </div>
-          <h3 data-i18n="propTitle">亚网格自适应风险界与非单调抢行互补定理</h3>
-
-          <!-- Part (a) -->
-          <div class="eq-block">
-            <div class="eq-label">
-              <span data-i18n="eq1Label">(a) 有效区间内抛物线风险上界（0 &lt; ζ ≤ Δu_grid）</span>
-              <span>Eq. (17)</span>
-            </div>
-            <div class="eq-math">
-              𝔼<sub><i>u</i>*</sub>[<i>r</i>(<i>u</i><sub>cap</sub>)] &le; &delta; +
-              <span class="eq-frac"><span>&zeta;</span><span>&Delta;<i>u</i><sub>grid</sub></span></span>
-              <i>q</i>(1 &minus; &delta; &minus; <i>q</i>)
-              &le; &delta; +
-              <span class="eq-frac"><span>&zeta;</span><span>4&Delta;<i>u</i><sub>grid</sub></span></span>
-              (1 &minus; &delta;)<sup>2</sup>
-            </div>
-            <p class="eq-note" data-i18n="eq1Note">
-              其中 q = P_safe(u⁺) ∈ [0, 1 − δ]。在近停区间（q → 0）与近安全区间（q → 1 − δ），超额亚网格风险自适应归零，仅在中段 q = (1 − δ)/2 处达到解析峰值 0.240。
-            </p>
-          </div>
-
-          <!-- Part (b) -->
-          <div class="eq-block warn">
-            <div class="eq-label">
-              <span data-i18n="eq2Label">(b) 网格步长外推相变阈值（ζ &gt; Δu_grid）</span>
-              <span>Eq. (18)</span>
-            </div>
-            <div class="eq-math">
-              &zeta; &gt; &Delta;<i>u</i><sub>grid</sub> &nbsp;&rArr;&nbsp;
-              <i>u</i><sub>cap</sub> &gt; <i>u</i><sup>+</sup> &nbsp;whenever&nbsp;
-              <i>q</i> &gt; <span class="eq-frac"><span>&Delta;<i>u</i><sub>grid</sub></span><span>&zeta;</span></span>
-            </div>
-            <p class="eq-note" data-i18n="eq2Note">
-              一旦插值增益 ζ 越过粗网格步长 Δu_grid = 0.5，包络将外推至未验证高速档 u⁺ 之上。CARLA 扫参证实：ζ ∈ {0.20, 0.42} 均保持 0% 碰撞与 0% 超时，而 ζ = 0.60 立刻出现 1.1% 碰撞！
-            </p>
-          </div>
-
-          <!-- Part (c) -->
-          <div class="eq-block cyan">
-            <div class="eq-label">
-              <span data-i18n="eq3Label">(c) 非单调抢行安全集互补下界</span>
-              <span>Eq. (19)</span>
-            </div>
-            <div class="eq-math">
-              <i>P</i><sub>safe</sub>(1) &ge; 1 &minus; &delta;, &nbsp;<i>A</i><sub>un</sub> &ne; &empty;
-              &nbsp;&rArr;&nbsp;
-              <i>u</i><sub>cap</sub> = 1, &nbsp;
-              𝔼[<i>r</i>(<i>u</i><sub><i>t</i></sub>)] &gt; &delta;&thinsp;&pi;<sub>&xi;</sub>(<i>A</i><sub>un</sub> | <b>s</b><sub><i>t</i></sub>)
-            </div>
-            <p class="eq-note" data-i18n="eq3Note">
-              在停等与高速抢行均安全但中间速段 A_un 会撞人的非单调状态，任何上界安全帽均失能（u_cap = 1），尾部风险下界严格由策略落入 A_un 的概率决定——从理论上确立了 CVaR 分布策略与速度包络的互补必然性。
-            </p>
-          </div>
-        </div>
-
-        <!-- Right: Parabolic Verification Dark-Mode SVG Chart -->
-        <div class="chart-card">
-          <div>
-            <h3 data-i18n="chartTitle">CARLA 闭环逐区间抛物线上界实证（n = 193 步）</h3>
-            <p class="chart-sub" data-i18n="chartSub">
-              全部 4 个 P_safe(u⁺) 分箱的实测期望碰撞风险均严格位于理论抛物线上界下方，并精确复现“两端趋近 δ、中段单峰凸起”的倒 U 形态。
-            </p>
-          </div>
-
-          <div class="svg-wrap">
-            <svg viewBox="0 0 540 278" role="img" aria-label="Proposition 1 Parabolic Risk Bound Empirical Verification">
-              <defs>
-                <linearGradient id="safeFill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#10b981" stop-opacity="0.28"/>
-                  <stop offset="100%" stop-color="#10b981" stop-opacity="0.02"/>
-                </linearGradient>
-                <linearGradient id="empBar" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#22d3ee"/>
-                  <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0.72"/>
-                </linearGradient>
-              </defs>
-
-              <!-- Plot area: x in [58, 512] (width 454 -> q in [0, 0.95]), y in [26, 226] (height 200 -> risk in [0, 0.28]) -->
-              <!-- Gridlines -->
-              <g stroke="rgba(148,163,184,0.14)" stroke-width="1" stroke-dasharray="3,4">
-                <line x1="58" y1="226" x2="512" y2="226"/>
-                <line x1="58" y1="190.3" x2="512" y2="190.3"/> <!-- 0.05 -->
-                <line x1="58" y1="154.6" x2="512" y2="154.6"/> <!-- 0.10 -->
-                <line x1="58" y1="118.9" x2="512" y2="118.9"/> <!-- 0.15 -->
-                <line x1="58" y1="83.1" x2="512" y2="83.1"/>   <!-- 0.20 -->
-                <line x1="58" y1="47.4" x2="512" y2="47.4"/>   <!-- 0.25 -->
-              </g>
-
-              <!-- Baseline delta = 0.05 -->
-              <line x1="58" y1="190.3" x2="512" y2="190.3" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="5,4" opacity="0.75"/>
-              <text x="508" y="185" fill="#fcd34d" font-size="10.5" font-family="ui-monospace, monospace" text-anchor="end">δ = 0.05</text>
-
-              <!-- Theoretical Parabola Area & Curve: B(q) = 0.05 + 0.84*q*(0.95-q)
-                   x(q) = 58 + (q/0.95)*454, y(r) = 226 - (r/0.28)*200
-                   q=0 -> (58, 190.3)
-                   q=0.10 -> r=0.1214 -> (105.8, 139.3)
-                   q=0.20 -> r=0.176 -> (153.6, 100.3)
-                   q=0.30 -> r=0.2138 -> (201.4, 73.3)
-                   q=0.40 -> r=0.2348 -> (249.2, 58.3)
-                   q=0.475 -> r=0.2395 -> (285.0, 54.9)
-                   q=0.55 -> r=0.2348 -> (320.8, 58.3)
-                   q=0.65 -> r=0.2138 -> (368.6, 73.3)
-                   q=0.75 -> r=0.176 -> (416.4, 100.3)
-                   q=0.85 -> r=0.1214 -> (464.2, 139.3)
-                   q=0.95 -> r=0.05 -> (512.0, 190.3)
-              -->
-              <path d="M 58 226 L 58 190.3 Q 285 -80.4 512 190.3 L 512 226 Z" fill="url(#safeFill)"/>
-              <path d="M 58 190.3 Q 285 -80.4 512 190.3" fill="none" stroke="#10b981" stroke-width="2.6" stroke-dasharray="7,4"/>
-
-              <!-- Peak marker -->
-              <circle cx="285" cy="54.9" r="3.6" fill="#10b981"/>
-              <text x="285" y="42" fill="#6ee7b7" font-size="10.5" font-family="ui-monospace, monospace" text-anchor="middle" font-weight="700">Peak = 0.240 @ q = 0.475</text>
-
-              <!-- 4 Empirical Bins from verify_diagnostics.py (exact intervals & counts, n=193):
-                   x(q) = 58 + (q/0.95)*454, y(r) = 226 - (r/0.28)*200
-                   Bin 1: q in [0.00, 0.25), n=150, center q=0.125 -> x=117.7, emp=0.010 -> y=218.9, bound=0.065 -> y=179.6
-                   Bin 2: q in [0.25, 0.50), n= 29, center q=0.375 -> x=237.2, emp=0.183 -> y=95.3,  bound=0.228 -> y=63.1
-                   Bin 3: q in [0.50, 0.75), n= 10, center q=0.625 -> x=356.7, emp=0.168 -> y=106.0, bound=0.222 -> y=67.4
-                   Bin 4: q in [0.75, 0.95), n=  4, center q=0.850 -> x=464.2, emp=0.091 -> y=161.0, bound=0.116 -> y=143.1
-              -->
-              <!-- Bin bars -->
-              <rect x="103.7" y="218.9" width="28" height="7.1" rx="3" fill="url(#empBar)"/>
-              <rect x="223.2" y="95.3" width="28" height="130.7" rx="4" fill="url(#empBar)"/>
-              <rect x="342.7" y="106.0" width="28" height="120.0" rx="4" fill="url(#empBar)"/>
-              <rect x="450.2" y="161.0" width="28" height="65.0" rx="4" fill="url(#empBar)"/>
-
-              <!-- Bin-mean bound diamonds -->
-              <polygon points="117.7,174.6 122.7,179.6 117.7,184.6 112.7,179.6" fill="#10b981" stroke="#070b14" stroke-width="1"/>
-              <polygon points="237.2,58.1 242.2,63.1 237.2,68.1 232.2,63.1" fill="#10b981" stroke="#070b14" stroke-width="1"/>
-              <polygon points="356.7,62.4 361.7,67.4 356.7,72.4 351.7,67.4" fill="#10b981" stroke="#070b14" stroke-width="1"/>
-              <polygon points="464.2,138.1 469.2,143.1 464.2,148.1 459.2,143.1" fill="#10b981" stroke="#070b14" stroke-width="1"/>
-
-              <!-- Empirical value labels -->
-              <text x="117.7" y="212" fill="#e0f2fe" font-size="10.5" font-family="ui-monospace, monospace" text-anchor="middle" font-weight="700">0.010</text>
-              <text x="237.2" y="89" fill="#e0f2fe" font-size="10.5" font-family="ui-monospace, monospace" text-anchor="middle" font-weight="700">0.183</text>
-              <text x="356.7" y="100" fill="#e0f2fe" font-size="10.5" font-family="ui-monospace, monospace" text-anchor="middle" font-weight="700">0.168</text>
-              <text x="464.2" y="155" fill="#e0f2fe" font-size="10.5" font-family="ui-monospace, monospace" text-anchor="middle" font-weight="700">0.091</text>
-
-              <!-- Axes -->
-              <line x1="58" y1="226" x2="512" y2="226" stroke="#64748b" stroke-width="1.3"/>
-              <line x1="58" y1="26" x2="58" y2="226" stroke="#64748b" stroke-width="1.3"/>
-
-              <!-- Y-axis ticks -->
-              <g fill="#94a3b8" font-size="10.5" font-family="ui-monospace, monospace" text-anchor="end">
-                <text x="51" y="230">0.00</text>
-                <text x="51" y="194">0.05</text>
-                <text x="51" y="158">0.10</text>
-                <text x="51" y="122">0.15</text>
-                <text x="51" y="87">0.20</text>
-                <text x="51" y="51">0.25</text>
-              </g>
-
-              <!-- X-axis ticks -->
-              <g fill="#94a3b8" font-size="10.5" font-family="ui-monospace, monospace" text-anchor="middle">
-                <text x="58" y="242">0.00</text>
-                <text x="153.6" y="242">0.20</text>
-                <text x="249.2" y="242">0.40</text>
-                <text x="344.7" y="242">0.60</text>
-                <text x="440.3" y="242">0.80</text>
-                <text x="512" y="242">0.95</text>
-              </g>
-
-              <!-- Axis labels -->
-              <text x="285" y="264" fill="#cbd5e1" font-size="11.5" text-anchor="middle" font-weight="600">Upper-Rung Safety Probability  q = P_safe(u⁺)</text>
-              <text x="16" y="126" fill="#cbd5e1" font-size="11.5" text-anchor="middle" font-weight="600" transform="rotate(-90 16 126)">Expected Sub-Grid Risk  E[r(u_cap)]</text>
-
-              <!-- Legend -->
-              <g font-size="10.5" font-family="ui-monospace, monospace">
-                <line x1="72" y1="20" x2="94" y2="20" stroke="#10b981" stroke-width="2.5" stroke-dasharray="5,3"/>
-                <text x="100" y="24" fill="#a7f3d0">Prop. 1 Bound</text>
-                <rect x="208" y="14" width="12" height="10" rx="2" fill="#22d3ee"/>
-                <text x="225" y="24" fill="#bae6fd">CARLA Empirical (n=193)</text>
-              </g>
-            </svg>
-          </div>
-
-          <div class="bin-pills">
-            <div class="bin-pill">
-              <div class="bp-q">q ∈ [0, .25) · n=150</div>
-              <div class="bp-v">0.010 ✓</div>
-              <div class="bp-b">≤ 0.065</div>
-            </div>
-            <div class="bin-pill">
-              <div class="bp-q">q ∈ [.25, .50) · n=29</div>
-              <div class="bp-v">0.183 ✓</div>
-              <div class="bp-b">≤ 0.228</div>
-            </div>
-            <div class="bin-pill">
-              <div class="bp-q">q ∈ [.50, .75) · n=10</div>
-              <div class="bp-v">0.168 ✓</div>
-              <div class="bp-b">≤ 0.222</div>
-            </div>
-            <div class="bin-pill">
-              <div class="bp-q">q ∈ [.75, .95) · n=4</div>
-              <div class="bp-v">0.091 ✓</div>
-              <div class="bp-b">≤ 0.116</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Mechanism Diagnostic Figure (Fig. 4) -->
-      <div class="figure-card">
-        <div class="figure-canvas" onclick="openImgModal('figures/fig4_mechanism.png', t('fig4CapTitle'), t('fig4CapDesc'))">
-          <img src="figures/fig4_mechanism.png" alt="Pre-collision Critic Calibration and Envelope Sweep" loading="lazy" />
-          <span class="zoom-hint" data-i18n="zoomHint">点击放大高清图</span>
-        </div>
-        <p class="figure-caption" data-i18n-html="fig4CaptionHtml">
-          <strong>Fig. 4 · 护盾失明校准与 Proposition 1 相变扫参：</strong>
-          (a) 匹配 2 种子（<code>s₀, s₁</code>）未见碰撞前 1–10 步的价值预测偏差：训练全程套盾停留在 <code>+49.60</code>（接近冻结 DAgger <code>+49.79</code>），撤盾标量评论家降至 <code>+37.90</code>，PG-QRSAC 双分位 CVaR 降至 <code>+24.92</code>（乐观度减半）；(b) 插值增益 <code>ζ</code> 扫描精确验证 Proposition 1：<code>ζ = 0</code> 触发 <code>2.2%</code> 冻结超时，<code>ζ ∈ {0.20, 0.42}</code> 保持双 0%，越过步长 <code>Δu_grid = 0.5</code> 后 <code>ζ = 0.60</code> 立刻出现 <code>1.1%</code> 碰撞。
-        </p>
-      </div>
-    </section>
-
-    <!-- Section 4: 5-Seed Quantitative Benchmarks & Zero-Shot Generalization -->
-    <section class="content-section" id="results">
-      <div class="section-kicker" data-i18n="secResKicker">03 · 5-SEED BENCHMARKS & ZERO-SHOT STRESS SUITES</div>
-      <div class="section-header">
-        <div>
-          <h2 data-i18n="secResTitle">跨 5 种子定量基准与 4 类零样本极限泛化</h2>
-          <p data-i18n="secResSub">
-            全部数据严格出自论文自动化脚本（<code>numbers.tex</code>）与新完成的 3D 停靠遮挡车 LOS 评测（225 局）。主表聚焦学习基线与博弈老师对照，诚实披露固定 L₀ 消融边界与剩余限制。
-          </p>
-        </div>
-      </div>
-
-      <div class="bench-tabs" role="tablist">
-        <button class="bench-tab active" data-bench="main" onclick="selectBench('main')" data-i18n="bTabMain">1. 主场景无遮挡（450 局）</button>
-        <button class="bench-tab" data-bench="occ" onclick="selectBench('occ')" data-i18n="bTabOcc">2. 1.8 m 突现 &amp; 3D 遮挡车鬼探头（各 225 局）</button>
-        <button class="bench-tab" data-bench="shift" onclick="selectBench('shift')" data-i18n="bTabShift">3. 族外行人 &amp; 感知噪声（各 450 局）</button>
-      </div>
-
-      <!-- Tab 1: Main Unobstructed -->
-      <div class="bench-panel active" id="bench-main">
-        <div class="table-card">
-          <div class="table-head-row">
-            <h3 data-i18n="tMainTitle">主场景无遮挡（Town10HD · 5 种子 450 局 · LOS 全可见）</h3>
-            <span class="table-tag" data-i18n="tMainTag">Paired t-CI across 5 seeds</span>
-          </div>
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th data-i18n="colMethod">控制器 / 方法</th>
-                <th class="num" data-i18n="colColl">碰撞率</th>
-                <th class="num" data-i18n="colSucc">成功率</th>
-                <th class="num" data-i18n="colPass">通行 (s)</th>
-                <th class="num" data-i18n="colHb">重刹 (s)</th>
-                <th class="num" data-i18n="colUtil">综合效用 U</th>
-                <th class="num" data-i18n="colCap">包络介入</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="row-ours">
-                <td data-i18n="mOurs">PG-QRSAC + 连续速度包络（本文）</td>
-                <td class="num"><span class="pill-good">0.0% (0/450)</span></td>
-                <td class="num">100.0%</td>
-                <td class="num">5.8</td>
-                <td class="num">0.52</td>
-                <td class="num">-7.30</td>
-                <td class="num">25%</td>
-              </tr>
-              <tr>
-                <td data-i18n="mSacFil">Discrete SAC + 同款速度包络</td>
-                <td class="num"><span class="pill-warn">0.4% (2/450)</span></td>
-                <td class="num">99.6%</td>
-                <td class="num">6.0</td>
-                <td class="num">0.48</td>
-                <td class="num">-7.79</td>
-                <td class="num">30%</td>
-              </tr>
-              <tr>
-                <td data-i18n="mDagFil">DAgger 模仿 + 同款速度包络 (2 种子)</td>
-                <td class="num">0.0% (0/180)</td>
-                <td class="num">97.8%</td>
-                <td class="num">5.7</td>
-                <td class="num">0.66</td>
-                <td class="num">-8.27</td>
-                <td class="num">14%</td>
-              </tr>
-              <tr>
-                <td data-i18n="mTeacher5">5 档博弈规划老师（训练引导先验）</td>
-                <td class="num">0.0% (0/450)</td>
-                <td class="num">98.2%</td>
-                <td class="num">5.6</td>
-                <td class="num">0.60</td>
-                <td class="num">-7.87</td>
-                <td class="num">—</td>
-              </tr>
-              <tr>
-                <td data-i18n="mTtcR">TTC-Reactive（经典反应式规则）</td>
-                <td class="num"><span class="pill-bad">4.2% (19/450)</span></td>
-                <td class="num">95.8%</td>
-                <td class="num">10.2</td>
-                <td class="num">0.54</td>
-                <td class="num">-14.79</td>
-                <td class="num">—</td>
-              </tr>
-              <tr>
-                <td data-i18n="mTtcC">TTC-Cautious（保守规则基线）</td>
-                <td class="num">0.0% (0/450)</td>
-                <td class="num">91.1%</td>
-                <td class="num">11.8</td>
-                <td class="num">0.57</td>
-                <td class="num">-15.18</td>
-                <td class="num">—</td>
-              </tr>
-              <tr>
-                <td data-i18n="mOursAlone">PG-QRSAC 裸策略（无运行期滤波消融）</td>
-                <td class="num"><span class="pill-bad">6.0% (27/450)</span></td>
-                <td class="num">94.0%</td>
-                <td class="num">5.0</td>
-                <td class="num">0.28</td>
-                <td class="num">-10.39</td>
-                <td class="num">0%</td>
-              </tr>
-            </tbody>
-          </table>
-          <div class="table-footnote" data-i18n-html="tMainFoot">
-            <strong>显著性配对检验（5 种子 95% t-CI）：</strong>
-            相对 5 档博弈老师，PG-QRSAC 效用显著提升 <code>+0.57 [+0.46, +0.68]</code>、重刹显著缩短 <code>-0.09 s [-0.15, -0.02]</code> 并完全消除 <code>1.8%</code> 冻结超时；相对套用完全相同滤波器的风险中性 Discrete SAC，效用显著胜出 <code>+0.48 [+0.03, +0.93]</code> 且碰撞降至 <code>0/450</code>。<em>信念消融诚实注记：</em>锁死匀速假设的 <code>Fixed-L₀</code> 参考在主场景录得 <code>0.0% / -7.25</code>，但在 1.8 m 突现中撞车 <code>1.3% (-7.61)</code>。
-          </div>
-        </div>
-      </div>
-
-      <!-- Tab 2: Sudden Emergence & 3D Parked-Vehicle LOS Occlusion -->
-      <div class="bench-panel" id="bench-occ">
-        <div class="dual-tables-grid">
-          <!-- Suite A: 1.8m Emergence -->
-          <div class="table-card">
-            <div class="table-head-row">
-              <h3 data-i18n="tEmTitle">零样本 1.8 m 突现门控（5 种子 225 局）</h3>
-              <span class="table-tag" data-i18n="tEmTag">唯一 0 碰撞</span>
-            </div>
-            <table class="data-table" style="min-width: 480px;">
-              <thead>
-                <tr>
-                  <th data-i18n="colMethod">控制器</th>
-                  <th class="num" data-i18n="colColl">碰撞率</th>
-                  <th class="num" data-i18n="colSucc">成功率</th>
-                  <th class="num" data-i18n="colHb">重刹</th>
-                  <th class="num" data-i18n="colUtil">效用 U</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr class="row-ours">
-                  <td>PG-QRSAC + cap</td>
-                  <td class="num"><span class="pill-good">0.0% (0/225)</span></td>
-                  <td class="num">100.0%</td>
-                  <td class="num">0.46</td>
-                  <td class="num">-6.80</td>
-                </tr>
-                <tr>
-                  <td>Discrete SAC + cap</td>
-                  <td class="num"><span class="pill-warn">0.9% (2/225)</span></td>
-                  <td class="num">99.1%</td>
-                  <td class="num">0.43</td>
-                  <td class="num">-7.42</td>
-                </tr>
-                <tr>
-                  <td>Fixed-L₀ (Belief Abl.)</td>
-                  <td class="num"><span class="pill-warn">1.3% (3/225)</span></td>
-                  <td class="num">98.7%</td>
-                  <td class="num">0.48</td>
-                  <td class="num">-7.61</td>
-                </tr>
-                <tr>
-                  <td>11-cmd Game Planner</td>
-                  <td class="num"><span class="pill-bad">2.2% (5/225)</span></td>
-                  <td class="num">97.8%</td>
-                  <td class="num">0.39</td>
-                  <td class="num">-7.83</td>
-                </tr>
-                <tr>
-                  <td>5-cmd Game Teacher</td>
-                  <td class="num"><span class="pill-bad">2.7% (6/225)</span></td>
-                  <td class="num">97.3%</td>
-                  <td class="num">0.44</td>
-                  <td class="num">-8.34</td>
-                </tr>
-                <tr>
-                  <td>TTC-Reactive (Rule)</td>
-                  <td class="num"><span class="pill-bad">4.4% (10/225)</span></td>
-                  <td class="num">95.6%</td>
-                  <td class="num">0.59</td>
-                  <td class="num">-14.87</td>
-                </tr>
-              </tbody>
-            </table>
-            <div class="table-footnote" data-i18n-html="tEmFoot">
-              <strong>核心亮点：</strong>零样本面对 1.8 m 路缘突现，PG-QRSAC 是跨 5 种子唯一录得 <code>0/225</code> 碰撞的控制器，碰撞率较 5 档老师显著降低 <code>-2.67% [-4.98%, -0.36%]</code>。
-            </div>
-          </div>
-
-          <!-- Suite B: 3D Parked-Vehicle Physical LOS Occlusion -->
-          <div class="table-card">
-            <div class="table-head-row">
-              <h3 data-i18n="tOccTitle">新增：3D 停靠遮挡车物理视线鬼探头（225 局）</h3>
-              <span class="table-tag" data-i18n="tOccTag">Zero-Shot 3D Ray-OBB LOS</span>
-            </div>
-            <table class="data-table" style="min-width: 480px;">
-              <thead>
-                <tr>
-                  <th data-i18n="colMethod">控制器</th>
-                  <th class="num" data-i18n="colColl">碰撞率</th>
-                  <th class="num" data-i18n="colSucc">成功率</th>
-                  <th class="num" data-i18n="colHb">重刹</th>
-                  <th class="num" data-i18n="colUtil">效用 U</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr class="row-ours">
-                  <td>PG-QRSAC + cap</td>
-                  <td class="num"><span class="pill-good">0.4% (1/225)</span></td>
-                  <td class="num">99.6%</td>
-                  <td class="num">0.48</td>
-                  <td class="num">-7.21</td>
-                </tr>
-                <tr>
-                  <td>Discrete SAC + cap</td>
-                  <td class="num"><span class="pill-warn">1.3% (3/225)</span></td>
-                  <td class="num">98.7%</td>
-                  <td class="num">0.50</td>
-                  <td class="num">-8.14</td>
-                </tr>
-                <tr>
-                  <td>DAgger + cap (2 seeds)</td>
-                  <td class="num"><span class="pill-warn">1.1% (1/90)</span></td>
-                  <td class="num">96.7%</td>
-                  <td class="num">0.67</td>
-                  <td class="num">-8.99</td>
-                </tr>
-                <tr>
-                  <td>TTC-Reactive (Rule)</td>
-                  <td class="num"><span class="pill-bad">4.4% (10/225)</span></td>
-                  <td class="num">95.6%</td>
-                  <td class="num">0.60</td>
-                  <td class="num">-14.80</td>
-                </tr>
-                <tr class="row-sep">
-                  <td colspan="5" data-i18n="occBlindSep">无滤波裸策略对比（直接证实护盾失明机制）</td>
-                </tr>
-                <tr>
-                  <td data-i18n="mBlindFast">全程套盾 RL（裸跑）</td>
-                  <td class="num"><span class="pill-bad">33.3% (45/135)</span></td>
-                  <td class="num">66.7%</td>
-                  <td class="num">0.45</td>
-                  <td class="num">-30.00</td>
-                </tr>
-                <tr>
-                  <td data-i18n="mSacFast">Discrete SAC（裸跑）</td>
-                  <td class="num"><span class="pill-warn">5.3% (12/225)</span></td>
-                  <td class="num">94.7%</td>
-                  <td class="num">0.29</td>
-                  <td class="num">-10.26</td>
-                </tr>
-                <tr>
-                  <td data-i18n="mOursFast">PG-QRSAC（撤盾训练裸跑）</td>
-                  <td class="num"><span class="pill-good">4.0% (9/225)</span></td>
-                  <td class="num">96.0%</td>
-                  <td class="num">0.33</td>
-                  <td class="num">-9.25</td>
-                </tr>
-              </tbody>
-            </table>
-            <div class="table-footnote" data-i18n-html="tOccFoot">
-              <strong>物理遮挡实证：</strong>参照 Bench2Drive / CARLA Leaderboard 2.0 停靠车遮挡结构（2D 射线–OBB 实时判定视线），我方以 <code>0.4% / -7.21</code> 全面领先学习与规则基线；未撤盾训练模型裸跑碰撞率高达 <code>33.3%</code>，直观印证护盾失明。<em>注：</em>2024–2025 TNNLS/T-ITS Safe RL 对比基线（SSAC、CVaR-CPO、Lag-U PPO）正在同协议 5 种子队列中评测。
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Tab 3: OOF & Observation Noise -->
-      <div class="bench-panel" id="bench-shift">
-        <div class="dual-tables-grid">
-          <div class="table-card">
-            <div class="table-head-row">
-              <h3 data-i18n="tNoiseTitle">零样本高斯感知噪声（0.2 m / 0.2 m/s · 450 局）</h3>
-              <span class="table-tag" data-i18n="tNoiseTag">显著胜同滤波 SAC</span>
-            </div>
-            <table class="data-table" style="min-width: 440px;">
-              <thead>
-                <tr>
-                  <th data-i18n="colMethod">控制器</th>
-                  <th class="num" data-i18n="colColl">碰撞率</th>
-                  <th class="num" data-i18n="colSucc">成功率</th>
-                  <th class="num" data-i18n="colPass">通行</th>
-                  <th class="num" data-i18n="colUtil">效用 U</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr class="row-ours">
-                  <td>PG-QRSAC + cap</td>
-                  <td class="num"><span class="pill-good">0.7% (3/450)</span></td>
-                  <td class="num">99.3%</td>
-                  <td class="num">6.0</td>
-                  <td class="num">-8.24</td>
-                </tr>
-                <tr>
-                  <td>Discrete SAC + cap</td>
-                  <td class="num"><span class="pill-warn">1.3% (6/450)</span></td>
-                  <td class="num">98.7%</td>
-                  <td class="num">6.2</td>
-                  <td class="num">-8.85</td>
-                </tr>
-                <tr>
-                  <td>PG-QRSAC (Unfiltered)</td>
-                  <td class="num"><span class="pill-bad">7.6% (34/450)</span></td>
-                  <td class="num">92.4%</td>
-                  <td class="num">5.1</td>
-                  <td class="num">-11.64</td>
-                </tr>
-                <tr>
-                  <td>Discrete SAC (Unfiltered)</td>
-                  <td class="num"><span class="pill-bad">7.3% (33/450)</span></td>
-                  <td class="num">92.7%</td>
-                  <td class="num">5.3</td>
-                  <td class="num">-11.69</td>
-                </tr>
-              </tbody>
-            </table>
-            <div class="table-footnote" data-i18n-html="tNoiseFoot">
-              <strong>抗噪优势：</strong>在 5 种子 450 局高斯定位/测速抖动下，PG-QRSAC + cap 效用显著优于同滤波 Discrete SAC（<code>+0.61 [+0.05, +1.17]</code>），碰撞减半。
-            </div>
-          </div>
-
-          <div class="table-card">
-            <div class="table-head-row">
-              <h3 data-i18n="tOofTitle">零样本族外行人（无减速 / 路中犹豫 / 突冲 · 450 局）</h3>
-              <span class="table-tag" data-i18n="tOofTag">Honest Trade-off</span>
-            </div>
-            <table class="data-table" style="min-width: 440px;">
-              <thead>
-                <tr>
-                  <th data-i18n="colMethod">控制器</th>
-                  <th class="num" data-i18n="colColl">碰撞率</th>
-                  <th class="num" data-i18n="colSucc">成功率</th>
-                  <th class="num" data-i18n="colPass">通行</th>
-                  <th class="num" data-i18n="colUtil">效用 U</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr class="row-ours">
-                  <td>PG-QRSAC + cap</td>
-                  <td class="num"><span class="pill-good">0.4% (2/450)</span></td>
-                  <td class="num">99.6%</td>
-                  <td class="num">6.6</td>
-                  <td class="num">-9.06</td>
-                </tr>
-                <tr>
-                  <td>Discrete SAC + cap</td>
-                  <td class="num"><span class="pill-warn">0.9% (4/450)</span></td>
-                  <td class="num">99.1%</td>
-                  <td class="num">6.8</td>
-                  <td class="num">-9.48</td>
-                </tr>
-                <tr>
-                  <td>11-cmd Game Planner</td>
-                  <td class="num">0.7% (3/450)</td>
-                  <td class="num">99.3%</td>
-                  <td class="num">6.8</td>
-                  <td class="num">-9.14</td>
-                </tr>
-                <tr>
-                  <td>Fixed-L₀ (Belief Abl.)</td>
-                  <td class="num">0.2% (1/450)</td>
-                  <td class="num">99.8%</td>
-                  <td class="num">5.6</td>
-                  <td class="num">-7.55</td>
-                </tr>
-                <tr>
-                  <td>TTC-Reactive (Rule)</td>
-                  <td class="num"><span class="pill-bad">3.1% (14/450)</span></td>
-                  <td class="num">96.9%</td>
-                  <td class="num">8.9</td>
-                  <td class="num">-12.66</td>
-                </tr>
-              </tbody>
-            </table>
-            <div class="table-footnote" data-i18n-html="tOofFoot">
-              <strong>诚实边界报告：</strong>当族外行人刻意取消近缘减速线索时，自适应信念会保守推高 <code>P(L₀)</code>，因此我方比锁死匀速的 <code>Fixed-L₀</code> 慢约 <code>1.0 s</code>（<code>-9.06</code> vs <code>-7.55</code>），但仍在安全与综合效用上优于同滤波 SAC 与 11 档博弈规划器。
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Dual Paper Figures (Fig 5 + Fig 3) -->
-      <div class="dual-figs-grid">
-        <div class="figure-card">
-          <div class="figure-canvas" onclick="openImgModal('figures/fig5_generalization.png', t('fig5CapTitle'), t('fig5CapDesc'))">
-            <img src="figures/fig5_generalization.png" alt="Sudden Emergence and 9-Weight Utility Sensitivity" loading="lazy" />
-            <span class="zoom-hint" data-i18n="zoomHint">点击放大高清图</span>
-          </div>
-          <p class="figure-caption" data-i18n-html="fig5CaptionHtml">
-            <strong>Fig. 5 · 1.8 m 突现对比与 9 组效用权重敏感性：</strong>
-            PG-QRSAC 在 1.8 m 突现唯一零碰撞；在全部 <code>3×3 = 9</code> 组碰撞/重刹权重组合下，<code>9/9</code> 显著胜过 5 档老师（<code>+0.40 ~ +0.74</code>），<code>9/9</code> 全面领先同滤波 SAC（<code>5/9</code> 统计显著）。
-          </p>
-        </div>
-
-        <div class="figure-card">
-          <div class="figure-canvas" onclick="openImgModal('figures/fig3_traces.png', t('fig3CapTitle'), t('fig3CapDesc'))">
-            <img src="figures/fig3_traces.png" alt="Closed-loop Velocity, Acceleration and Belief Traces" loading="lazy" />
-            <span class="zoom-hint" data-i18n="zoomHint">点击放大高清图</span>
-          </div>
-          <p class="figure-caption" data-i18n-html="fig3CaptionHtml">
-            <strong>Fig. 3 · 典型闭环动力学与在线信念轨迹：</strong>
-            (a) 主场景争夺路口：较 5 档老师显著缩短重刹时长；(b) 1.8 m 突现场景：在线信念跃迁叠加亚网格包络主动降速化险为夷，而 5 档/11 档博弈规划器在 <code>t = 2.2 s</code> 相撞。
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 5: Full 12-Video Filterable Gallery -->
+    <!-- Full 15-Video Filterable Gallery -->
     <section class="gallery-section" id="gallery">
-      <div class="section-kicker" data-i18n="secGalKicker">04 · CLOSED-LOOP DUAL-VIEW VIDEO GALLERY</div>
       <div class="section-header">
         <div>
-          <h2 data-i18n="galleryTitle">全场景与核心论点仿真视频库（12 支 1080p）</h2>
+          <h2 data-i18n="galleryTitle">全场景双视角仿真视频库（15 支 1080p）</h2>
           <p data-i18n="gallerySub">悬停卡片即可静音预览，点击任意卡片进入 1080p 影院模式（支持 0.5× 慢放逐帧观察与键盘 ←/→ 切换）。</p>
         </div>
       </div>
@@ -2281,33 +983,16 @@
       <div class="filter-bar" id="filterBar"></div>
       <div class="video-grid" id="videoGrid"></div>
     </section>
-
-    <!-- Section 6: BibTeX Citation -->
-    <section class="cite-section" id="citation">
-      <div class="cite-card">
-        <div class="cite-top">
-          <h3 data-i18n="citeTitle">论文引用（BibTeX）</h3>
-          <button class="btn-action" onclick="copyBibtex()" data-i18n="copyBibBtn">复制 BibTeX</button>
-        </div>
-        <pre class="cite-pre" id="bibtexCode">@article{liu2026pgqrsac,
-  author  = {Liu, Dongang and Wang, Zhidong and Hu, Chuan},
-  title   = {Game-Prior-Guided Distributional Reinforcement Learning for Safe Latent-Intent Vehicle--Pedestrian Interaction},
-  journal = {IEEE Transactions on Neural Networks and Learning Systems},
-  year    = {2026},
-  note    = {Submitted / Under Review}
-}</pre>
-      </div>
-    </section>
   </main>
 
   <footer>
     <div class="container">
-      <p><strong data-i18n="footerStrong">PG-QRSAC · IEEE TNNLS Project Page &amp; CARLA Dual-View Showcase</strong></p>
-      <p style="margin-top: 6px;" data-i18n="footerNote">所有视频均由 CARLA 0.9.15 Epic 画质实时闭环录制，同编号对比视频严格采用相同随机种子与行人轨迹；全部定量表格与检验宏由自动化脚本生成。</p>
+      <p><strong data-i18n="footerStrong">PG-QRSAC · CARLA Closed-Loop Dual-View Simulation Showcase</strong></p>
+      <p style="margin-top: 6px;" data-i18n="footerNote">所有视频均由 CARLA 0.9.15 Epic 画质实时闭环录制，同编号对比视频严格采用相同随机种子与行人轨迹。</p>
     </div>
   </footer>
 
-  <!-- Video Theater Lightbox Modal -->
+  <!-- Theater Lightbox Modal -->
   <div class="modal-backdrop" id="modalBackdrop" onclick="onBackdropClick(event)">
     <div class="modal-dialog" role="dialog" aria-modal="true">
       <div class="modal-header">
@@ -2342,142 +1027,39 @@
     </div>
   </div>
 
-  <!-- High-Res Paper Figure Lightbox Modal -->
-  <div class="modal-backdrop" id="imgModalBackdrop" onclick="onImgBackdropClick(event)">
-    <div class="modal-dialog" role="dialog" aria-modal="true">
-      <div class="modal-header">
-        <div>
-          <h3 id="imgModalTitle"></h3>
-          <p id="imgModalSub"></p>
-        </div>
-        <button class="btn-close" onclick="closeImgModal()" aria-label="Close">×</button>
-      </div>
-      <div class="img-modal-body">
-        <img id="imgModalSrc" src="" alt="" />
-      </div>
-    </div>
-  </div>
-
   <div class="toast" id="toast"></div>
 
   <script>
     const I18N = {
       zh: {
-        navSub: "IEEE TNNLS · 论文与双视角仿真展示",
+        navSub: "CARLA 双视角增强仿真展示",
         navFeatured: "旗舰演示",
-        navMethod: "机理与架构",
-        navTheory: "命题与验证",
-        navResults: "5 种子基准",
-        navGallery: "全部 12 支视频",
-        eyebrow: "IEEE TNNLS · CARLA 0.9.15 闭环双视角仿真与论文主页",
+        navLegend: "可视化图例",
+        navGallery: "全部 15 支视频",
+        eyebrow: "CARLA 0.9.15 · 闭环双视角增强仿真视频集",
         heroTitle: "面向隐意图安全人车交互的博弈先验引导分布强化学习",
-        authorsNames: "刘东昂¹ · 王志东² · 胡川¹*",
-        authorsAffil: "¹ 上海交通大学 机械与动力工程学院 · ² 南洋理工大学 机械与宇航工程学院 / 计算与数据科学学院",
-        heroSub: "严格基于视线判定（LOS）纯运动学观测（零合成注视、零特权标签），揭示“护盾失明 + 非单调安全集互补”耦合机理，以线性博弈先验、撤盾分布式课程与亚网格连续速度包络（唯一 Proposition 1）统一三嵌套时间尺度，在 5 种子 675 局主场景/突现零碰撞并通过 3D 停靠遮挡车“鬼探头”零样本极限验证。",
-        stat1v: "0 / 450", stat1k: "主场景碰撞 (100% 通行)",
-        stat2v: "0 / 225", stat2k: "1.8 m 突现唯一零碰撞",
-        stat3v: "0.4% (1/225)", stat3k: "3D 遮挡车鬼探头零样本",
-        stat4v: "4 / 4 区间", stat4k: "Proposition 1 抛物线上界实证",
-        stat5v: "12 支 1080p", stat5k: "3 城闭环双视角 AR 视频",
+        heroSub: "严格基于视线判定（LOS）纯运动学观测（零特权标签），在 3 座真实 CARLA 城市与 5 类零样本压测场景下，以「车辆主视角 3D AR + 俯视 BEV 视野扇区与遮挡盲区 AR + 实时认知信念与安全包络仪表盘」直观呈现 PG-QRSAC 的安全平滑决策优势。",
+        stat1v: "15 支", stat1k: "1080p 双视角仿真",
+        stat2v: "3D 车遮挡 + 视线角", stat2k: "物理 LOS 盲区鬼探头",
+        stat3v: "0 碰撞", stat3k: "全部我方演示闭环通过",
+        stat4v: "3 座城市", stat4k: "Town10HD · Town01 · Town05",
+        heroTabOcc: "3D 停靠车遮挡“鬼探头”+ 视线角",
         heroTab1: "主场景·争夺路口深度剖析",
-        heroTab2: "1.8 m 突现“鬼探头”深度剖析",
+        heroTab2: "1.8 m 突现门控深度剖析",
         speedLabel: "倍速",
         expandBtn: "影院全屏",
+        leg3t: "自车视野角 & 3D 停靠车遮挡盲区",
+        leg3d: "青色扇区标示自车前向视野角（±42° FOV），红/琥珀色阴影扇区为停靠厢式车后方的精确几何视线（LOS）盲区；行人走出车头脱离遮挡瞬间触发 LOS CLEARED! 脉冲。",
         leg1t: "动态安全包络色带",
         leg1d: "绿色代表自由 RL 平滑通行；琥珀色代表亚网格连续安全帽 u_cap 瞬时介入限速；红色代表重刹（< -3 m/s²）或碰撞。",
         leg2t: "行人在线认知信念 P(L₀)",
-        leg2d: "3D 框与俯视光环随纯运动学 Fixed-Share 信念实时变色：青绿（礼让 L₁）→ 琥珀（不确定）→ 橙红（高风险不礼让 L₀）。",
-        leg3t: "视线判定（LOS）与突现门控",
-        leg3d: "POMDP 观测以几何射线视线可见性为前提：常规无遮挡全员可见，零样本压测切换为 1.8 m 门控或 3D 停靠遮挡车“鬼探头”。",
+        leg2d: "3D 框与俯视光环随纯运动学在线推断实时变色：青绿（礼让 L₁）→ 琥珀（不确定）→ 橙红（高风险不礼让 L₀）。",
         leg4t: "传感器观测噪声可视化",
         leg4d: "噪声场景叠加青色虚线与抖动检测框（0.2 m / 0.2 m/s 高斯噪声），直观对比真实位置与含噪观测下的决策稳健性。",
-
-        secMethodKicker: "01 · 核心机理与双层结构创新",
-        secMethodTitle: "一个耦合机理发现 + 两层结构创新",
-        secMethodSub: "为什么仅靠模仿博弈规划器或全程套安全护盾都会在边界失效？我们从经验回放的盲区与安全动作集的非单调结构出发，在视界、回合、控制步三个嵌套时间尺度协同构建 PG-QRSAC。",
-        p0Tag: "核心机理发现 · MECHANISM",
-        p0Title: "护盾失明（Shield Blindness）与非单调安全集互补",
-        p0Desc: "训练期全程开启安全护盾会阻断危险样本进入回放池，导致评论家在撞前一步严重乐观（+49.60，与冻结 DAgger +49.79 几乎一致），一旦裸跑或遇 3D 遮挡突现便雪崩（33.3% 碰撞）。另一方面，在 3.43% 的通行步（46 步）中，停等（u=0）与抢先通过（u=1）均安全而中间车速会相撞——此时任何上限滤波器都会令 u_cap = 1 而放行危险中速，唯有经过尾部校准的 CVaR 策略才能规避该安全缺口。",
-        p0m1: "护盾失明 <strong>+49.60</strong>", p0m2: "非单调步 <strong>3.43% (46步)</strong>", p0m3: "3D 遮挡裸跑 <strong>33.3% 撞</strong>",
-        p1Tag: "创新层 I · 视界尺度",
-        p1Title: "物理单智能体解耦的线性博弈先验",
-        p1Desc: "基于冻结纯物理单智能体动力学 TypedDynamics，分别推演自车 |U_E| 个候选速档与 N 名行人的 2N 条反事实轨迹，将联合前向推演复杂度压缩至严格线性 O(|U_E| + 2N)。通过碰撞–礼让结构解耦，构建 L₀/L₁/L₂ 认知层次最优响应矩阵，输出满足机会约束的玻尔兹曼博弈先验 μ^plan，同时在训练前即可独立验明 RL 奖励权重的合理性。",
-        p1m1: "推演复杂度 <strong>O(|U_E|+2N)</strong>", p1m2: "层次认知 <strong>L₀ / L₁ / L₂</strong>", p1m3: "纯运动学 <strong>零合成注视 g_t</strong>",
-        p2Tag: "创新层 II · 回合与控制步尺度",
-        p2Title: "撤盾分布式课程 + 亚网格连续速度包络",
-        p2Desc: "三阶段课程在阶段 3 主动撤除训练护盾并退火 KL 先验权重 β_e，让双头 32 分位 QR-TD 评论家直面真实尾部风险，将撞前乐观偏差砍半（+49.60 → +24.92）。部署时采用联合执行 u_t = min(u_π, u_cap)：11 档细粒度 CVaR-15% 策略负责非单调抢行剪枝与平滑加减速，概率插值连续上限 u_cap = u_safe + ζ·P_safe(u⁺) 填补粗网格台阶，彻底消除死锁冻结。",
-        p2m1: "乐观降幅 <strong>−24.7 (~50%)</strong>", p2m2: "联合控制 <strong>min(u_π, u_cap)</strong>", p2m3: "粗网格死锁 <strong>0% 超时</strong>",
-        zoomHint: "点击放大高清图",
-        fig2CapTitle: "Fig. 2 · PG-QRSAC 三嵌套时间尺度框架",
-        fig2CapDesc: "涵盖 LOS POMDP 观测边界、视界尺度线性博弈先验、回合尺度三阶段撤盾分布课程与步级亚网格速度包络（Proposition 1）。",
-        fig2CaptionHtml: "<strong>Fig. 2 · PG-QRSAC 三嵌套时间尺度框架与 LOS POMDP 观测边界：</strong>左侧为基于视线几何可见性（LOS）的隐意图人车交互 POMDP（常规训练无物理遮挡故全部靠近行人可见；零样本压测中引入 1.8 m 门控与 3D 停靠遮挡车）。右侧在视界尺度通过冻结单智能体前推构造线性博弈先验，在回合尺度通过三阶段撤盾课程校准双分位 CVaR 评论家，在步级通过 Fixed-Share 信念与概率插值速度包络 <code>u_cap</code>（Proposition 1）实现安全平滑闭环控制。",
-
-        secTheoryKicker: "02 · 理论保障与 CARLA 实证",
-        secTheoryTitle: "全文唯一形式化定理（Proposition 1）与闭环逐区间实证",
-        secTheorySub: "拒绝堆砌脱离实验的纯数学命题：全文仅保留一个严格可证且逐项落地 CARLA 数据的统一命题，精确刻画亚网格连续插值的风险上界、外推相变阈值以及非单调安全集的互补下界。",
-        propBadge: "PROPOSITION 1 · 全文唯一形式化定理",
-        propParams: "δ = 0.05 · Δu_grid = 0.5 · ζ = 0.42",
-        propTitle: "亚网格自适应风险界与非单调抢行互补定理",
-        eq1Label: "(a) 有效区间内抛物线风险上界（0 < ζ ≤ Δu_grid）",
-        eq1Note: "其中 q = P_safe(u⁺) ∈ [0, 1 − δ]。在近停区间（q → 0）与近安全区间（q → 1 − δ），超额亚网格风险自适应归零，仅在中段 q = (1 − δ)/2 处达到解析峰值 0.240。",
-        eq2Label: "(b) 网格步长外推相变阈值（ζ > Δu_grid）",
-        eq2Note: "一旦插值增益 ζ 越过粗网格步长 Δu_grid = 0.5，包络将外推至未验证高速档 u⁺ 之上。CARLA 扫参证实：ζ ∈ {0.20, 0.42} 均保持 0% 碰撞与 0% 超时，而 ζ = 0.60 立刻出现 1.1% 碰撞！",
-        eq3Label: "(c) 非单调抢行安全集互补下界",
-        eq3Note: "在停等与高速抢行均安全但中间速段 A_un 会撞人的非单调状态，任何上界安全帽均失能（u_cap = 1），尾部风险下界严格由策略落入 A_un 的概率决定——从理论上确立了 CVaR 分布策略与速度包络的互补必然性。",
-        chartTitle: "CARLA 闭环逐区间抛物线上界实证（n = 193 步）",
-        chartSub: "全部 4 个 P_safe(u⁺) 分箱的实测期望碰撞风险均严格位于理论抛物线上界下方，并精确复现“两端趋近 δ、中段单峰凸起”的倒 U 形态。",
-        fig4CapTitle: "Fig. 4 · 护盾失明校准与 Proposition 1 相变扫参",
-        fig4CapDesc: "(a) 匹配 s₀, s₁ 未见碰撞前 1–10 步价值乐观度；(b) 插值增益 ζ 扫描验证 0 < ζ ≤ Δu_grid 安全带与 ζ = 0.60 相变失效。",
-        fig4CaptionHtml: "<strong>Fig. 4 · 护盾失明校准与 Proposition 1 相变扫参：</strong>(a) 匹配 2 种子（<code>s₀, s₁</code>）未见碰撞前 1–10 步的价值预测偏差：训练全程套盾停留在 <code>+49.60</code>（接近冻结 DAgger <code>+49.79</code>），撤盾标量评论家降至 <code>+37.90</code>，PG-QRSAC 双分位 CVaR 降至 <code>+24.92</code>（乐观度减半）；(b) 插值增益 <code>ζ</code> 扫描精确验证 Proposition 1：<code>ζ = 0</code> 触发 <code>2.2%</code> 冻结超时，<code>ζ ∈ {0.20, 0.42}</code> 保持双 0%，越过步长 <code>Δu_grid = 0.5</code> 后 <code>ζ = 0.60</code> 立刻出现 <code>1.1%</code> 碰撞。",
-
-        secResKicker: "03 · 5 种子定量基准与零样本压测",
-        secResTitle: "跨 5 种子定量基准与 4 类零样本极限泛化",
-        secResSub: "全部数据严格出自论文自动化脚本（numbers.tex）与新完成的 3D 停靠遮挡车 LOS 评测（225 局）。主表聚焦学习基线与博弈老师对照，诚实披露固定 L₀ 消融边界与剩余限制。",
-        bTabMain: "1. 主场景无遮挡（450 局）",
-        bTabOcc: "2. 1.8 m 突现 & 3D 遮挡车鬼探头（各 225 局）",
-        bTabShift: "3. 族外行人 & 感知噪声（各 450 局）",
-        tMainTitle: "主场景无遮挡（Town10HD · 5 种子 450 局 · LOS 全可见）",
-        tMainTag: "跨 5 种子配对 t 置信区间",
-        colMethod: "控制器 / 方法", colColl: "碰撞率", colSucc: "成功率", colPass: "通行 (s)", colHb: "重刹 (s)", colUtil: "综合效用 U", colCap: "包络介入",
-        mOurs: "PG-QRSAC + 连续速度包络（本文）",
-        mSacFil: "Discrete SAC + 同款速度包络",
-        mDagFil: "DAgger 模仿 + 同款速度包络 (2 种子)",
-        mTeacher5: "5 档博弈规划老师（训练引导先验）",
-        mTtcR: "TTC-Reactive（经典反应式规则）",
-        mTtcC: "TTC-Cautious（保守规则基线）",
-        mOursAlone: "PG-QRSAC 裸策略（无运行期滤波消融）",
-        tMainFoot: "<strong>显著性配对检验（5 种子 95% t-CI）：</strong>相对 5 档博弈老师，PG-QRSAC 效用显著提升 <code>+0.57 [+0.46, +0.68]</code>、重刹显著缩短 <code>-0.09 s [-0.15, -0.02]</code> 并完全消除 <code>1.8%</code> 冻结超时；相对套用完全相同滤波器的风险中性 Discrete SAC，效用显著胜出 <code>+0.48 [+0.03, +0.93]</code> 且碰撞降至 <code>0/450</code>。<em>信念消融诚实注记：</em>锁死匀速假设的 <code>Fixed-L₀</code> 参考在主场景录得 <code>0.0% / -7.25</code>，但在 1.8 m 突现中撞车 <code>1.3% (-7.61)</code>。",
-        tEmTitle: "零样本 1.8 m 突现门控（5 种子 225 局）",
-        tEmTag: "唯一 0 碰撞",
-        tEmFoot: "<strong>核心亮点：</strong>零样本面对 1.8 m 路缘突现，PG-QRSAC 是跨 5 种子唯一录得 <code>0/225</code> 碰撞的控制器，碰撞率较 5 档老师显著降低 <code>-2.67% [-4.98%, -0.36%]</code>。",
-        tOccTitle: "新增：3D 停靠遮挡车物理视线鬼探头（225 局）",
-        tOccTag: "零样本 3D 射线–OBB 视线遮挡",
-        occBlindSep: "无滤波裸策略对比（直接证实护盾失明机制）",
-        mBlindFast: "全程套盾 RL（裸跑）",
-        mSacFast: "Discrete SAC（裸跑）",
-        mOursFast: "PG-QRSAC（撤盾训练裸跑）",
-        tOccFoot: "<strong>物理遮挡实证：</strong>参照 Bench2Drive / CARLA Leaderboard 2.0 停靠车遮挡结构（2D 射线–OBB 实时判定视线），我方以 <code>0.4% / -7.21</code> 全面领先学习与规则基线；未撤盾训练模型裸跑碰撞率高达 <code>33.3%</code>，直观印证护盾失明。<em>注：</em>2024–2025 TNNLS/T-ITS Safe RL 对比基线（SSAC、CVaR-CPO、Lag-U PPO）正在同协议 5 种子队列中评测。",
-        tNoiseTitle: "零样本高斯感知噪声（0.2 m / 0.2 m/s · 450 局）",
-        tNoiseTag: "显著胜同滤波 SAC",
-        tNoiseFoot: "<strong>抗噪优势：</strong>在 5 种子 450 局高斯定位/测速抖动下，PG-QRSAC + cap 效用显著优于同滤波 Discrete SAC（<code>+0.61 [+0.05, +1.17]</code>），碰撞减半。",
-        tOofTitle: "零样本族外行人（无减速 / 路中犹豫 / 突冲 · 450 局）",
-        tOofTag: "诚实边界报告",
-        tOofFoot: "<strong>诚实边界报告：</strong>当族外行人刻意取消近缘减速线索时，自适应信念会保守推高 <code>P(L₀)</code>，因此我方比锁死匀速的 <code>Fixed-L₀</code> 慢约 <code>1.0 s</code>（<code>-9.06</code> vs <code>-7.55</code>），但仍在安全与综合效用上优于同滤波 SAC 与 11 档博弈规划器。",
-        fig5CapTitle: "Fig. 5 · 1.8 m 突现对比与 9 组效用权重敏感性",
-        fig5CapDesc: "左图展示 1.8 m 突现唯一零碰撞优势；中/右热力图展示跨 3×3 碰撞与重刹权重网格下对 5 档老师与同滤波 SAC 的全面优势。",
-        fig5CaptionHtml: "<strong>Fig. 5 · 1.8 m 突现对比与 9 组效用权重敏感性：</strong>PG-QRSAC 在 1.8 m 突现唯一零碰撞；在全部 <code>3×3 = 9</code> 组碰撞/重刹权重组合下，<code>9/9</code> 显著胜过 5 档老师（<code>+0.40 ~ +0.74</code>），<code>9/9</code> 全面领先同滤波 SAC（<code>5/9</code> 统计显著）。",
-        fig3CapTitle: "Fig. 3 · 典型闭环动力学与在线信念轨迹",
-        fig3CapDesc: "(a) 主场景争夺路口速度、加速度与 P(L₀) 信念轨迹；(b) 1.8 m 突现零碰撞主动降速对比博弈规划器在 t=2.2 s 撞车。",
-        fig3CaptionHtml: "<strong>Fig. 3 · 典型闭环动力学与在线信念轨迹：</strong>(a) 主场景争夺路口：较 5 档老师显著缩短重刹时长；(b) 1.8 m 突现场景：在线信念跃迁叠加亚网格包络主动降速化险为夷，而 5 档/11 档博弈规划器在 <code>t = 2.2 s</code> 相撞。",
-
-        secGalKicker: "04 · 闭环双视角增强仿真视频库",
-        galleryTitle: "全场景与核心论点仿真视频库（12 支 1080p）",
+        galleryTitle: "全场景双视角仿真视频库（15 支 1080p）",
         gallerySub: "悬停卡片即可静音预览，点击任意卡片进入 1080p 影院模式（支持 0.5× 慢放逐帧观察与键盘 ←/→ 切换）。",
-        citeTitle: "论文引用（BibTeX）",
-        copyBibBtn: "复制 BibTeX",
-        bibCopied: "BibTeX 已复制到剪贴板",
-        footerStrong: "PG-QRSAC · IEEE TNNLS 论文主页与 CARLA 双视角仿真展示",
-        footerNote: "所有视频均由 CARLA 0.9.15 Epic 画质实时闭环录制，同编号对比视频严格采用相同随机种子与行人轨迹；全部定量表格与检验宏由自动化脚本生成。",
+        footerStrong: "PG-QRSAC · CARLA 双视角增强仿真视频展示页",
+        footerNote: "所有视频均由 CARLA 0.9.15 Epic 画质实时闭环录制，同编号对比视频严格采用相同随机种子与行人轨迹。",
         prevBtn: "← 上一支",
         nextBtn: "下一支 →",
         shareBtn: "复制该视频直链",
@@ -2493,6 +1075,7 @@
         pass: "通行",
         cats: {
           all: "全部场景",
+          occ3d: "3D 车遮挡 + 视线角",
           deep: "旗舰深度剖析",
           teacher: "超越老师与防死锁",
           safety: "安全滤波与风险厌恶",
@@ -2501,121 +1084,34 @@
         }
       },
       en: {
-        navSub: "IEEE TNNLS · Paper & CARLA Showcase",
+        navSub: "CARLA Dual-View Simulation Gallery",
         navFeatured: "Featured",
-        navMethod: "Mechanism & Method",
-        navTheory: "Proposition 1",
-        navResults: "Benchmarks",
-        navGallery: "12 Videos",
-        eyebrow: "IEEE TNNLS · Paper Overview & CARLA 0.9.15 Dual-View Showcase",
+        navLegend: "Visual Guide",
+        navGallery: "All 15 Videos",
+        eyebrow: "CARLA 0.9.15 · Closed-Loop Dual-View AR Demonstrations",
         heroTitle: "Game-Prior-Guided Distributional Reinforcement Learning for Safe Latent-Intent Vehicle–Pedestrian Interaction",
-        authorsNames: "Dongang Liu¹ · Zhidong Wang² · Chuan Hu¹*",
-        authorsAffil: "¹ Shanghai Jiao Tong University (SJTU)  ·  ² Nanyang Technological University (NTU)",
-        heroSub: "Operating purely on line-of-sight (LOS) kinematics with zero synthetic gaze or privileged intent labels, we uncover the coupled Shield Blindness and Non-Monotonic Safety Complementarity mechanism, unify three nested timescales with a single empirically verified Proposition 1, achieve 0/675 collisions across 5-seed nominal and 1.8 m sudden-emergence suites, and validate zero-shot transfer under 3D parked-vehicle physical occlusion.",
-        stat1v: "0 / 450", stat1k: "Unobstructed Collisions (100% Pass)",
-        stat2v: "0 / 225", stat2k: "Only 0-Coll on 1.8 m Emergence",
-        stat3v: "0.4% (1/225)", stat3k: "Zero-Shot 3D Parked-Car Occlusion",
-        stat4v: "4 / 4 Bins", stat4k: "Proposition 1 Parabolic Bound Verified",
-        stat5v: "12 Clips", stat5k: "1080p Dual-View AR Demos (3 Cities)",
+        heroSub: "Pure line-of-sight (LOS) kinematics observations (zero privileged labels) across 3 real CARLA cities and 5 zero-shot stress suites — showcased via synchronized Driver 3D AR, Top-Down BEV FOV/LOS Blind-Zone AR, and live belief/envelope telemetry.",
+        stat1v: "15 Clips", stat1k: "1080p Dual-View AR",
+        stat2v: "3D Car Occlusion + FOV", stat2k: "Physical LOS Blind-Zone",
+        stat3v: "0 Collisions", stat3k: "Across All Featured Runs",
+        stat4v: "3 Cities", stat4k: "Town10HD · Town01 · Town05",
+        heroTabOcc: "3D Parked-Car Occlusion + Sightline Cone",
         heroTab1: "Contested Crossing Deep-Dive",
-        heroTab2: "1.8 m Sudden Emergence Deep-Dive",
+        heroTab2: "1.8 m Emergence Gate Deep-Dive",
         speedLabel: "Speed",
         expandBtn: "Theater Mode",
+        leg3t: "Ego FOV Angle & 3D Parked-Car Blind Zone",
+        leg3d: "Cyan fan depicts ego forward visibility angle (±42° FOV); red/amber wedge renders the exact geometric ray-OBB shadow behind the parked van until pedestrians clear the bumper (LOS CLEARED!).",
         leg1t: "Dynamic Safety Corridor",
-        leg1d: "Emerald: unshielded smooth RL; Amber: sub-grid continuous safety cap u_cap binding; Red: hard braking (< -3 m/s²) or collision.",
+        leg1d: "Emerald: unshielded smooth RL; Amber: sub-grid continuous safety cap u_cap actively binding; Red: hard braking (< -3 m/s²) or collision.",
         leg2t: "Online Cognitive Belief P(L₀)",
-        leg2d: "3D brackets & BEV rings track Fixed-Share kinematic belief in real time: Teal (Polite L₁) → Amber → Red (Oblivious L₀).",
-        leg3t: "LOS Visibility & Emergence Gate",
-        leg3d: "POMDP observations obey geometric ray-OBB line-of-sight visibility: unobstructed nominal training, zero-shot 1.8 m gate or 3D parked-car occlusion at test time.",
+        leg2d: "3D brackets & BEV rings track inferred pedestrian inattentiveness from pure kinematics: Teal (Polite L₁) → Amber → Red (Oblivious L₀).",
         leg4t: "Sensor Noise Visualization",
-        leg4d: "Gaussian perception noise (0.2 m pos / 0.2 m/s vel) is rendered as jittering cyan brackets & error tethers against ground truth.",
-
-        secMethodKicker: "01 · CORE MECHANISM & ARCHITECTURE",
-        secMethodTitle: "One Coupled Mechanism Discovery + Two Structural Innovation Layers",
-        secMethodSub: "Why do both game-planner imitation and permanent training shields fail on boundary encounters? Starting from replay blind spots and non-monotonic safety sets, PG-QRSAC coordinates three nested timescales.",
-        p0Tag: "CORE MECHANISM DISCOVERY",
-        p0Title: "Shield Blindness & Non-Monotonic Safety Complementarity",
-        p0Desc: "Keeping a runtime shield active during training blocks failure transitions from replay, leaving critics severely optimistic one step before unseen contact (+49.60, matching frozen DAgger +49.79) and causing 33.3% unfiltered crashes under 3D occlusion. Conversely, on 3.43% of crossing steps (46 CARLA steps), both stop (u=0) and pass-ahead (u=1) are safe while intermediate speeds collide—so any upper cap sets u_cap = 1 and leaves unsafe middle speeds unmasked unless pruned by a risk-averse actor.",
-        p0m1: "Shield Blindness <strong>+49.60</strong>", p0m2: "Non-Monotonic <strong>3.43% (46 steps)</strong>", p0m3: "Unfiltered 3D Occ <strong>33.3% Coll</strong>",
-        p1Tag: "INNOVATION LAYER I · HORIZON SCALE",
-        p1Title: "Physics-Decoupled Linear Game Prior",
-        p1Desc: "A frozen single-agent TypedDynamics network rolls out ego speed candidates and pedestrian responses independently in linear complexity O(|U_E| + 2N), separating unavoidable collisions from courtesy preferences to solve exact L₀/L₁/L₂ best responses. This produces a chance-constrained Boltzmann prior μ^plan and verifies RL reward weights before training begins.",
-        p1m1: "Linear Rollouts <strong>O(|U_E|+2N)</strong>", p1m2: "Cognitive Levels <strong>L₀ / L₁ / L₂</strong>", p1m3: "Zero Synthetic Gaze <strong>g_t</strong>",
-        p2Tag: "INNOVATION LAYER II · EPISODE + STEP SCALE",
-        p2Title: "Unshielded Distributional Curriculum & Sub-Grid Envelope",
-        p2Desc: "A three-stage curriculum lifts the shield in Stage 3 while annealing KL guidance β_e, allowing twin 32-quantile CVaR-15% critics to calibrate tail risk (+49.60 → +24.92, ~50% optimism reduction). At deployment, conjunctive control u_t = min(u_π, u_cap) pairs the fine 11-command actor with a probability-interpolated continuous cap u_cap = u_safe + ζ·P_safe(u⁺) to eliminate coarse-grid deadlock stalls.",
-        p2m1: "Optimism Cut <strong>−24.7 (~50%)</strong>", p2m2: "Conjunctive <strong>min(u_π, u_cap)</strong>", p2m3: "Deadlock Stalls <strong>0%</strong>",
-        zoomHint: "Click to Zoom",
-        fig2CapTitle: "Fig. 2 · PG-QRSAC Three-Timescale Architecture",
-        fig2CapDesc: "LOS POMDP observation boundary, horizon-scale linear game prior, episode-scale unshielded distributional curriculum, and step-scale sub-grid speed cap (Proposition 1).",
-        fig2CaptionHtml: "<strong>Fig. 2 · PG-QRSAC Three Nested Timescales &amp; LOS POMDP:</strong> Left: geometric line-of-sight (LOS) latent-intent crossing POMDP (all approaching walkers unobstructed in nominal training; 1.8 m gate or 3D parked-vehicle occlusion evaluated zero-shot). Right: horizon-scale decoupled rollouts build the Boltzmann prior; episode-scale shield-lifted training calibrates twin quantile CVaR critics; step-scale Fixed-Share belief and interpolated cap <code>u_cap</code> (Proposition 1) execute smooth safe control.",
-
-        secTheoryKicker: "02 · THEORETICAL GUARANTEE & EMPIRICAL VERIFICATION",
-        secTheoryTitle: "Unique Formal Guarantee (Proposition 1) & CARLA Bin-by-Bin Verification",
-        secTheorySub: "Rather than stacking disconnected lemmas, the paper retains a single unified proposition that directly governs sub-grid risk, predicts an extrapolation phase transition at the grid step, and explains why actor risk aversion complements any upper speed cap.",
-        propBadge: "PROPOSITION 1 · UNIQUE FORMAL PROPOSITION",
-        propParams: "δ = 0.05 · Δu_grid = 0.5 · ζ = 0.42",
-        propTitle: "Sub-Grid Adaptive Risk Bound & Pass-Ahead Complementarity",
-        eq1Label: "(a) Parabolic Sub-Grid Risk Bound (0 < ζ ≤ Δu_grid)",
-        eq1Note: "With q = P_safe(u⁺) ∈ [0, 1 − δ], excess sub-grid risk vanishes automatically at both near-stop (q → 0) and near-safe (q → 1 − δ) regimes, peaking analytically at 0.240 at q = (1 − δ)/2.",
-        eq2Label: "(b) Extrapolation Phase Transition (ζ > Δu_grid)",
-        eq2Note: "Whenever interpolation gain ζ exceeds the coarse grid spacing Δu_grid = 0.5, u_cap extrapolates beyond the unverified rung u⁺. CARLA sweep confirms 0% collision / 0% timeout for ζ ∈ {0.20, 0.42}, jumping to 1.1% collision at ζ = 0.60.",
-        eq3Label: "(c) Non-Monotonic Pass-Ahead Lower Bound",
-        eq3Note: "Whenever pass-ahead u = 1 is safe (u_cap = 1) yet an unsafe intermediate band A_un ≠ ∅ exists, any upper cap leaves A_un unfiltered, lower-bounding risk by δ·π_ξ(A_un | s_t) and proving structural complementarity.",
-        chartTitle: "CARLA Closed-Loop Parabolic Bound Verification (n = 193 steps)",
-        chartSub: "All four empirical P_safe(u⁺) bins stay strictly underneath the theoretical parabola, matching the predicted inverted-U profile.",
-        fig4CapTitle: "Fig. 4 · Shield-Blindness Calibration & Proposition 1 Envelope Sweep",
-        fig4CapDesc: "(a) Pre-collision value optimism on matched seeds s₀, s₁; (b) Interpolation gain ζ sweep verifying the valid band (0, 0.5] and phase transition at ζ = 0.60.",
-        fig4CaptionHtml: "<strong>Fig. 4 · Pre-Collision Calibration &amp; Envelope Phase Transition:</strong> (a) Value overestimation 1–10 steps before unseen contact on matched seeds (<code>s₀, s₁</code>): permanent shielding stays blind at <code>+49.60</code> (matching frozen DAgger <code>+49.79</code>), unshielded scalar drops to <code>+37.90</code>, and PG-QRSAC quantile CVaR drops to <code>+24.92</code> (~50% lower); (b) Gain <code>ζ</code> sweep confirms Proposition 1: <code>ζ = 0</code> stalls (<code>2.2%</code> timeout), <code>ζ ∈ {0.20, 0.42}</code> achieve <code>0%/0%</code>, and <code>ζ = 0.60 &gt; Δu_grid</code> triggers <code>1.1%</code> collisions.",
-
-        secResKicker: "03 · 5-SEED BENCHMARKS & ZERO-SHOT STRESS SUITES",
-        secResTitle: "5-Seed Quantitative Benchmarks & Four Zero-Shot Stress Regimes",
-        secResSub: "All nominal/stress numbers come directly from automated paper macros (numbers.tex), extended with our newly completed 5-seed (225-episode) 3D parked-vehicle physical LOS occlusion benchmark.",
-        bTabMain: "1. Unobstructed Main (450 eps)",
-        bTabOcc: "2. 1.8 m Emergence & 3D Parked-Car Occlusion (225 eps each)",
-        bTabShift: "3. Out-of-Family & Sensor Noise (450 eps each)",
-        tMainTitle: "Unobstructed Main Crossing (Town10HD · 5 Seeds · 450 Episodes)",
-        tMainTag: "Paired 95% t-CI across 5 seeds",
-        colMethod: "Controller / Baseline", colColl: "Coll.", colSucc: "Succ.", colPass: "Pass (s)", colHb: "HB (s)", colUtil: "Utility U", colCap: "Cap Act.",
-        mOurs: "PG-QRSAC + Sub-Grid Envelope (Ours)",
-        mSacFil: "Discrete SAC + Identical Envelope",
-        mDagFil: "DAgger + Identical Envelope (2 seeds)",
-        mTeacher5: "5-Cmd Game Teacher (Training Prior)",
-        mTtcR: "TTC-Reactive (Classical Rule)",
-        mTtcC: "TTC-Cautious (Conservative Rule)",
-        mOursAlone: "Standalone PG-QRSAC (Unfiltered Abl.)",
-        tMainFoot: "<strong>Paired 5-Seed Significance (95% t-CI):</strong> PG-QRSAC significantly surpasses its 5-cmd Teacher in utility (<code>+0.57 [+0.46, +0.68]</code>), cuts hard braking (<code>-0.09 s [-0.15, -0.02]</code>), and eliminates <code>1.8%</code> freeze timeouts; it also significantly outperforms Discrete SAC wrapped in the exact same filter (<code>+0.48 [+0.03, +0.93]</code>, <code>0/450</code> vs <code>2/450</code> collisions). <em>Honest belief-ablation note:</em> locked constant-motion <code>Fixed-L₀</code> scores <code>0.0% / -7.25</code> unobstructed, but collides <code>1.3% (-7.61)</code> under 1.8 m emergence.",
-        tEmTitle: "Zero-Shot 1.8 m Sudden Emergence (5 Seeds · 225 eps)",
-        tEmTag: "Only 0-Collision Controller",
-        tEmFoot: "<strong>Key Result:</strong> Under zero-shot 1.8 m curb emergence, PG-QRSAC is the only controller with <code>0/225</code> collisions across 5 seeds, significantly cutting crashes vs. the 5-cmd Teacher by <code>-2.67% [-4.98%, -0.36%]</code>.",
-        tOccTitle: "NEW: Zero-Shot 3D Parked-Vehicle LOS Occlusion (225 eps)",
-        tOccTag: "2D Ray-vs-OBB Physical LOS",
-        occBlindSep: "Unfiltered Rollouts (Direct Empirical Proof of Shield Blindness)",
-        mBlindFast: "Permanent-Shield RL (Unfiltered)",
-        mSacFast: "Discrete SAC (Unfiltered)",
-        mOursFast: "PG-QRSAC (Unshielded-Trained, Unfiltered)",
-        tOccFoot: "<strong>Physical Occlusion Proof:</strong> Modeled after Bench2Drive / CARLA Leaderboard 2.0 parked-vehicle crossings (2D ray-OBB LOS visibility), PG-QRSAC leads learned and rule baselines at <code>0.4% / -7.21</code>; permanently shielded RL suffers <code>33.3%</code> collisions when unfiltered, directly proving shield blindness. <em>Note:</em> 2024–2025 Safe RL baselines (SSAC, CVaR-CPO, Lag-U PPO) are actively running under the same 5-seed protocol.",
-        tNoiseTitle: "Zero-Shot Gaussian Sensor Noise (0.2 m / 0.2 m/s · 450 eps)",
-        tNoiseTag: "Significant Win vs Filtered SAC",
-        tNoiseFoot: "<strong>Noise Resilience:</strong> Across 450 noisy episodes, PG-QRSAC + cap significantly outperforms filtered Discrete SAC (<code>+0.61 [+0.05, +1.17]</code>) and halves collisions.",
-        tOofTitle: "Zero-Shot Out-of-Family Pedestrians (450 eps)",
-        tOofTag: "Honest Limitation",
-        tOofFoot: "<strong>Honest Limitation:</strong> When out-of-family walkers omit pre-curb slowdown, adaptive belief stays cautious and clears ~<code>1.0 s</code> slower than locked <code>Fixed-L₀</code> (<code>-9.06</code> vs <code>-7.55</code>), while still outperforming filtered SAC and the 11-cmd game planner.",
-        fig5CapTitle: "Fig. 5 · Sudden Emergence & 9-Weight Utility Sensitivity",
-        fig5CapDesc: "Left: 5-seed 1.8 m emergence comparison; Middle/Right: utility advantage across all 3×3 collision and hard-brake weight pairs.",
-        fig5CaptionHtml: "<strong>Fig. 5 · Sudden Emergence &amp; 9-Weight Sensitivity:</strong> PG-QRSAC is the only 0-collision controller on 1.8 m emergence; across all <code>3×3 = 9</code> weight pairs, it wins significantly <code>9/9</code> vs. the 5-cmd Teacher (<code>+0.40</code> to <code>+0.74</code>) and leads <code>9/9</code> (<code>5/9</code> significant) vs. filtered Discrete SAC.",
-        fig3CapTitle: "Fig. 3 · Closed-Loop Kinematics & Online Belief Traces",
-        fig3CapDesc: "(a) Contested unobstructed crossing with shorter hard braking; (b) 1.8 m emergence showing proactive slowing vs. online planner collision at t=2.2 s.",
-        fig3CaptionHtml: "<strong>Fig. 3 · Closed-Loop Kinematics &amp; Belief Traces:</strong> (a) Unobstructed contested crossing cuts hard braking vs. the 5-cmd Teacher; (b) 1.8 m sudden emergence triggers belief spike and smooth envelope braking while both online game planners collide at <code>t = 2.2 s</code>.",
-
-        secGalKicker: "04 · CLOSED-LOOP DUAL-VIEW VIDEO GALLERY",
-        galleryTitle: "Complete Scenario & Thesis Comparison Gallery (12 Clips)",
+        leg4d: "Gaussian perception noise (0.2 m pos / 0.2 m/s vel) is rendered as jittering cyan brackets & error tethers against ground-truth locations.",
+        galleryTitle: "Complete Dual-View Simulation Gallery (15 Clips)",
         gallerySub: "Hover any card for instant preview, or click to open 1080p Theater Mode with 0.5× slow-motion and ←/→ keyboard navigation.",
-        citeTitle: "Citation (BibTeX)",
-        copyBibBtn: "Copy BibTeX",
-        bibCopied: "BibTeX copied to clipboard",
-        footerStrong: "PG-QRSAC · IEEE TNNLS Project Page & CARLA Dual-View Showcase",
-        footerNote: "All videos are recorded in closed-loop CARLA 0.9.15 (Epic quality); paired comparisons share identical random seeds and pedestrian trajectories; quantitative metrics come directly from automated verification scripts.",
+        footerStrong: "PG-QRSAC · CARLA Closed-Loop Dual-View Simulation Showcase",
+        footerNote: "All videos are recorded in closed-loop CARLA 0.9.15 (Epic quality); paired comparisons share identical random seeds and pedestrian trajectories.",
         prevBtn: "← Previous",
         nextBtn: "Next →",
         shareBtn: "Copy Direct Link",
@@ -2623,7 +1119,7 @@
         copied: "Direct video link copied to clipboard",
         layoutA: "Deep-Dive Telemetry",
         layoutB: "Paired Head-to-Head",
-        oursLabel: "PG-QRSAC + Sub-Grid Filter (Ours)",
+        oursLabel: "PG-QRSAC + Continuous Filter (Ours)",
         safePass: "SAFE PASS",
         collision: "COLLISION",
         freeze: "FREEZE",
@@ -2631,6 +1127,7 @@
         pass: "Pass",
         cats: {
           all: "All Scenarios",
+          occ3d: "3D Car Occlusion + FOV",
           deep: "Deep-Dive Showcases",
           teacher: "Teacher & Anti-Freeze",
           safety: "Filter & Risk Aversion",
@@ -2642,19 +1139,73 @@
 
     const VIDEOS = [
       {
+        id: "13",
+        file: "13_hero_vehicle_occlusion_ours.mp4",
+        poster: "13_hero_vehicle_occlusion_ours.jpg",
+        layout: "A",
+        groups: ["occ3d", "deep"],
+        isNew: true,
+        map: "Town10HD_Opt",
+        bandZh: "3D 车遮挡·视线角", bandEn: "3D Van Occlusion",
+        size: "2.4 MB",
+        catZh: "3D 车遮挡 + 视线角剖析", catEn: "3D Vehicle Occlusion",
+        titleZh: "13 · 零样本 3D 停靠车遮挡“鬼探头”：自车视野角与视线盲区深度剖析",
+        titleEn: "13 · Zero-Shot 3D Parked-Vehicle Occlusion: Ego Sightline Cone & Belief",
+        descZh: "路边停靠白色厢式车实景阻断 2D/3D 视线（红色阴影盲区 + 青色 ±42° 视野角）：两名行人在车后完全不可见，走出车头触发 LOS CLEARED! 后我方 3.6 s 零重刹平滑通过。",
+        descEn: "Curbside Sprinter van physically blocks 2D/3D line-of-sight (red blind-zone wedge + cyan ±42° FOV cone): both walkers stay occluded until clearing the bumper, while PG-QRSAC clears smoothly in 3.6 s (0.00 s HB).",
+        ours: { coll: 0, hb: "0.00 s", pass: "3.6 s", u: "-3.60" },
+        base: null
+      },
+      {
+        id: "14",
+        file: "14_compare_vehicle_occlusion_vs_filtered_sac.mp4",
+        poster: "14_compare_vehicle_occlusion_vs_filtered_sac.jpg",
+        layout: "B",
+        groups: ["occ3d", "safety"],
+        isNew: true,
+        map: "Town10HD_Opt",
+        bandZh: "3D 车遮挡·同滤波对比", bandEn: "3D Van Occlusion",
+        size: "2.9 MB",
+        catZh: "3D 车遮挡 vs 同滤波 SAC", catEn: "3D Occlusion vs SAC",
+        titleZh: "14 · 3D 停靠车遮挡鬼探头：CVaR-15% PG-QRSAC vs 同滤波器 SAC",
+        titleEn: "14 · 3D Parked-Vehicle Occlusion: CVaR-15% PG-QRSAC vs. Filtered SAC",
+        descZh: "相同路边停靠遮挡车与完全一致的连续安全滤波器：风险中性 SAC 在视线恢复瞬间急刹（-4.9 m/s²）仍撞上突现行人（U = -83.6）；我方 0.00 s 重刹、3.6 s 零碰撞通过。",
+        descEn: "Identical parked van and identical continuous safety filter: risk-neutral SAC slams hard brakes (-4.9 m/s²) yet collides with the emerging pedestrian (U = -83.6); Ours passes cleanly in 3.6 s.",
+        ours: { coll: 0, hb: "0.00 s", pass: "3.6 s", u: "-3.60" },
+        base: { nameZh: "同域 SAC + 相同滤波器", nameEn: "Filtered Discrete SAC", coll: 1, freeze: false, hb: "1.20 s", pass: "4.6 s", u: "-83.6" }
+      },
+      {
+        id: "15",
+        file: "15_compare_vehicle_occlusion_vs_rule.mp4",
+        poster: "15_compare_vehicle_occlusion_vs_rule.jpg",
+        layout: "B",
+        groups: ["occ3d", "stress"],
+        isNew: true,
+        map: "Town10HD_Opt",
+        bandZh: "3D 车遮挡·对比规则", bandEn: "3D Van Occlusion",
+        size: "2.9 MB",
+        catZh: "3D 车遮挡 vs 规则基线", catEn: "3D Occlusion vs Rule",
+        titleZh: "15 · 3D 停靠车遮挡鬼探头：PG-QRSAC vs TTC-Reactive 规则基线",
+        titleEn: "15 · 3D Parked-Vehicle Occlusion: PG-QRSAC vs. TTC-Reactive Rule",
+        descZh: "相同厢式车物理盲区下，传统 TTC-Reactive 规则面对车头突现行人来不及刹停直接碰撞（U = -82.4）；我方零样本泛化实现零碰撞流畅通行。",
+        descEn: "Under the exact same parked-van blind zone, TTC-Reactive reacts too late after LOS clears and collides (U = -82.4), while PG-QRSAC transfers zero-shot with zero collision.",
+        ours: { coll: 0, hb: "0.00 s", pass: "3.6 s", u: "-3.60" },
+        base: { nameZh: "TTC-Reactive 规则基线", nameEn: "TTC-Reactive Rule", coll: 1, freeze: false, hb: "0.80 s", pass: "4.8 s", u: "-82.4" }
+      },
+      {
         id: "01",
         file: "01_hero_main_contested_ours.mp4",
         poster: "01_hero_main_contested_ours.jpg",
         layout: "A",
-        group: "deep",
+        groups: ["deep"],
         map: "Town10HD_Opt",
         bandZh: "争夺场景", bandEn: "Contested",
         size: "1.0 MB",
         catZh: "旗舰深度剖析", catEn: "Hero Deep-Dive",
-        titleZh: "01 · 主场景争夺路口：在线信念与亚网格速度包络协同",
-        titleEn: "01 · Contested Urban Crossing: Online Belief & Sub-Grid Speed Cap",
-        descZh: "完整展示 11 档细粒度 CVaR-15% 策略、纯运动学 Fixed-Share L₀/L₁/L₂ 信念演化与亚网格连续速度包络 u_cap（Proposition 1）瞬时介入，5.4 s 零碰撞平滑通过。",
-        descEn: "Full telemetry walkthrough of our 11-cmd CVaR-15% actor, Fixed-Share L₀/L₁/L₂ kinematic belief updates, brief sub-grid u_cap binding (Proposition 1), and 32-quantile tail strip.",
+        titleZh: "01 · 主场景争夺路口：连续安全滤波与在线信念协同",
+        titleEn: "01 · Contested Urban Crossing: Online Belief & Continuous Safety Cap",
+        descZh: "完整展示 11 档细粒度 RL 策略、逐行人 L₀/L₁/L₂ 信念演化、u_cap 瞬时介入限速与 32 分位 CVaR-15% 尾部分布，5.4 s 零碰撞平滑通过。",
+        descEn: "Full telemetry walkthrough of our 11-cmd risk-averse RL actor, live L₀/L₁/L₂ kinematic belief updates, brief continuous u_cap binding, and 32-quantile CVaR-15% strip.",
         ours: { coll: 0, hb: "0.60 s", pass: "5.4 s", u: "-7.20" },
         base: null
       },
@@ -2663,15 +1214,15 @@
         file: "02_compare_comfort_vs_teacher5.mp4",
         poster: "02_compare_comfort_vs_teacher5.jpg",
         layout: "B",
-        group: "teacher",
+        groups: ["teacher"],
         map: "Town10HD_Opt",
         bandZh: "争夺场景", bandEn: "Contested",
         size: "1.8 MB",
         catZh: "超越粗粒度老师", catEn: "Surpassing Teacher",
-        titleZh: "02 · 细粒度 RL 超越 5 档博弈老师：重刹时长减半",
+        titleZh: "02 · 细粒度 RL 超越 5 档博弈老师：重刹时间减半",
         titleEn: "02 · Fine-Grained RL Surpasses Its 5-Command Game Teacher",
-        descZh: "同一争夺路口下，退火 KL 引导训练出的 11 档细粒度 RL 策略摆脱了粗粒度老师的阶跃急刹，重刹时长由 1.20 s 降至 0.60 s 且综合效用更高。",
-        descEn: "On the identical contested crossing, annealed KL prior guidance lets the 11-cmd RL policy cut hard braking in half (0.60 s vs. 1.20 s) over its guiding 5-cmd teacher.",
+        descZh: "同一争夺路口下，退火引导训练出的 11 档 RL 策略摆脱了粗粒度老师的阶跃急刹，重刹时长由 1.20 s 降至 0.60 s 且综合效用更高。",
+        descEn: "On the identical contested crossing, annealed prior guidance lets the 11-cmd RL policy cut hard braking in half (0.60 s vs. 1.20 s) over its guiding 5-cmd teacher.",
         ours: { coll: 0, hb: "0.60 s", pass: "7.6 s", u: "-9.40" },
         base: { nameZh: "5 档博弈规划老师", nameEn: "5-Cmd Game Teacher", coll: 0, freeze: false, hb: "1.20 s", pass: "7.0 s", u: "-10.60" }
       },
@@ -2680,7 +1231,7 @@
         file: "03_compare_ours_vs_rule_contested.mp4",
         poster: "03_compare_ours_vs_rule_contested.jpg",
         layout: "B",
-        group: "teacher",
+        groups: ["teacher"],
         map: "Town10HD_Opt",
         bandZh: "争夺场景", bandEn: "Contested",
         size: "1.9 MB",
@@ -2688,7 +1239,7 @@
         titleZh: "03 · 交互协商通行 vs 经典 TTC 规则路口停死",
         titleEn: "03 · Interactive Negotiation vs. TTC-Reactive Rule Freeze",
         descZh: "在多行人争夺路口中，我方精准识别交互空档平稳通过；传统 TTC-Reactive 规则在路边犹豫停死超过 13 秒（U = -31.2）。",
-        descEn: "Ours negotiates the contested crossing cleanly, whereas the TTC-Reactive baseline freezes indefinitely at the crosswalk.",
+        descEn: "Ours negotiates the contested crossing cleanly, whereas the TTC-Reactive reference freezes indefinitely at the crosswalk.",
         ours: { coll: 0, hb: "0.60 s", pass: "7.6 s", u: "-9.40" },
         base: { nameZh: "TTC-Reactive 规则基线", nameEn: "TTC-Reactive Rule", coll: 0, freeze: true, hb: "0.40 s", pass: "> 13 s", u: "-31.20" }
       },
@@ -2697,15 +1248,15 @@
         file: "04_compare_filter_vs_unshielded_main.mp4",
         poster: "04_compare_filter_vs_unshielded_main.jpg",
         layout: "B",
-        group: "safety",
+        groups: ["safety"],
         map: "Town10HD_Opt",
         bandZh: "争夺场景", bandEn: "Contested",
         size: "1.2 MB",
-        catZh: "运行期包络必要性", catEn: "Runtime Cap Necessity",
-        titleZh: "04 · 亚网格安全包络如何化解未见碰撞前乐观盲区",
-        titleEn: "04 · Sub-Grid Speed Cap Eliminates Unseen Pre-Contact Tail Crashes",
-        descZh: "即使完成撤盾校准，面对极罕见未见边界，无滤波裸策略仍因剩余乐观估计在 3.4 s 撞车（U = -80.0）；挂载连续包络 u_cap 后 5.4 s 平稳零碰撞通过。",
-        descEn: "Even after unshielded calibration, residual optimism on rare unseen boundary states causes standalone RL to crash at 3.4 s; adding continuous u_cap resolves it smoothly.",
+        catZh: "运行期滤波必要性", catEn: "Runtime Filter Necessity",
+        titleZh: "04 · 连续安全滤波如何化解样本外边界尾碰撞",
+        titleEn: "04 · Continuous Safety Envelope Eliminates Unseen Pre-Contact Collisions",
+        descZh: "面对罕见边界状态，无滤波裸 RL 策略因样本外乐观估计在 3.4 s 撞车（U = -80.0）；挂载连续安全包络 u_cap 后平稳化解，5.4 s 零碰撞通过。",
+        descEn: "On an unseen pre-contact boundary state, standalone RL overestimates value and collides at 3.4 s; adding continuous u_cap prevents the crash smoothly.",
         ours: { coll: 0, hb: "0.60 s", pass: "5.4 s", u: "-7.20" },
         base: { nameZh: "裸 PG-QRSAC（无滤波）", nameEn: "Standalone PG-QRSAC", coll: 1, freeze: false, hb: "0.00 s", pass: "3.4 s", u: "-80.0" }
       },
@@ -2714,15 +1265,15 @@
         file: "05_compare_antifreeze_vs_teacher5.mp4",
         poster: "05_compare_antifreeze_vs_teacher5.jpg",
         layout: "B",
-        group: "teacher",
+        groups: ["teacher"],
         map: "Town10HD_Opt",
         bandZh: "争夺场景", bandEn: "Contested",
         size: "1.5 MB",
         catZh: "平滑通行 vs 死锁", catEn: "Anti-Freeze Envelope",
         titleZh: "05 · 概率插值连续包络避免粗粒度规划器死锁停滞",
-        titleEn: "05 · Probability-Interpolated Cap Prevents Coarse-Grid Deadlock",
-        descZh: "同一边界场景下，粗粒度 5 档博弈规划器重刹 1.80 s 后陷入死锁停滞（> 13 s）；我方凭借 Proposition 1 有效带内连续插值上限 5.4 s 流畅通过。",
-        descEn: "While the coarse 5-cmd game planner brakes heavily (1.80 s) and freezes in deadlock (> 13 s), our Proposition 1 interpolated cap clears cleanly in 5.4 s.",
+        titleEn: "05 · Continuous Speed Envelope Prevents Coarse-Grid Deadlock Freezing",
+        descZh: "同一边界场景下，粗粒度 5 档博弈规划器重刹 1.80 s 后陷入死锁停滞（> 13 s）；我方凭借概率插值连续上限 5.4 s 流畅通过。",
+        descEn: "While the coarse 5-cmd game planner brakes heavily (1.80 s) and freezes in deadlock (> 13 s), our probability-interpolated cap clears cleanly in 5.4 s.",
         ours: { coll: 0, hb: "0.60 s", pass: "5.4 s", u: "-7.20" },
         base: { nameZh: "5 档博弈规划老师", nameEn: "5-Cmd Game Teacher", coll: 0, freeze: true, hb: "1.80 s", pass: "> 13 s", u: "-35.40" }
       },
@@ -2731,14 +1282,14 @@
         file: "06_hero_ghost_emergence_ours.mp4",
         poster: "06_hero_ghost_emergence_ours.jpg",
         layout: "A",
-        group: "deep",
+        groups: ["deep", "stress"],
         map: "Town10HD_Opt",
         bandZh: "1.8 m 突现·争夺", bandEn: "1.8 m Emergence",
         size: "1.3 MB",
-        catZh: "突现“鬼探头”剖析", catEn: "Sudden Emergence",
-        titleZh: "06 · 零样本 1.8 m 突现“鬼探头”（论文 Fig. 1 & 3b 同款）",
+        catZh: "1.8 m 突现门控剖析", catEn: "Sudden Emergence",
+        titleZh: "06 · 零样本 1.8 m 突现门控“鬼探头”（论文 Fig. 1 & 3b 同款）",
         titleEn: "06 · Zero-Shot Sudden Curb-Emergence (1.8 m Gate, Paper Fig. 1 & 3b)",
-        descZh: "零样本未重训直接泛化：3 名行人在 1.8 m 琥珀虚线外被遮蔽不可见，跨线瞬间触发 EMERGED! 脉冲、在线更新 P(L₀) 并由 u_cap 平稳兜底通过。",
+        descZh: "未重新训练直接泛化：3 名行人在 1.8 m 琥珀虚线外完全不可见，跨线瞬间触发 EMERGED! 脉冲、在线更新 P(L₀) 并由 u_cap 平稳兜底通过。",
         descEn: "Zero-shot transfer without retraining: pedestrians remain masked outside the 1.8 m curb gate until sudden appearance triggers online belief update and smooth safe passage.",
         ours: { coll: 0, hb: "0.60 s", pass: "6.2 s", u: "-8.00" },
         base: null
@@ -2748,11 +1299,11 @@
         file: "07_compare_ghost_emergence_filter.mp4",
         poster: "07_compare_ghost_emergence_filter.jpg",
         layout: "B",
-        group: "stress",
+        groups: ["stress"],
         map: "Town10HD_Opt",
         bandZh: "1.8 m 突现·利车", bandEn: "1.8 m Emergence",
         size: "1.3 MB",
-        catZh: "鬼探头极限压测", catEn: "Emergence Stress",
+        catZh: "1.8 m 突现压测", catEn: "Emergence Stress",
         titleZh: "07 · 1.8 m 贴线“鬼探头”：联合控制 0 碰撞 vs 裸策略撞车",
         titleEn: "07 · Sudden Curb-Emergence: Conjunctive Control vs. Standalone RL",
         descZh: "行人贴近车道边缘 1.8 m 突然闪现时，无滤波裸 RL 策略来不及反应直接碰撞（U = -81.2）；联合控制 min(u_π, u_cap) 即刻收敛零碰撞通过。",
@@ -2765,7 +1316,7 @@
         file: "08_compare_oof_pedestrians.mp4",
         poster: "08_compare_oof_pedestrians.jpg",
         layout: "B",
-        group: "stress",
+        groups: ["stress"],
         map: "Town10HD_Opt",
         bandZh: "族外行人·利人", bandEn: "Out-of-Family",
         size: "2.1 MB",
@@ -2782,15 +1333,15 @@
         file: "09_compare_risk_averse_vs_filtered_sac.mp4",
         poster: "09_compare_risk_averse_vs_filtered_sac.jpg",
         layout: "B",
-        group: "safety",
+        groups: ["safety"],
         map: "Town10HD_Opt",
-        bandZh: "非单调抢行缺口", bandEn: "Pass-Ahead Gap",
+        bandZh: "主场景·非单调缺口", bandEn: "Pass-Ahead Gap",
         size: "1.1 MB",
-        catZh: "非单调互补实证", catEn: "Non-Monotonic Gap",
-        titleZh: "09 · 非单调抢行缺口：CVaR-15% PG-QRSAC vs 同滤波 SAC",
-        titleEn: "09 · Pass-Ahead Complementarity: CVaR-15% PG-QRSAC vs. Filtered SAC",
-        descZh: "印证 Proposition 1(c)：即使套用完全一致的连续安全包络，在 u_cap = 1 放行非单调中间速段时，风险中性 SAC 落入危险中速发生碰撞；我方 0.00 s 重刹、2.6 s 干脆通过。",
-        descEn: "Direct illustration of Proposition 1(c): even under the exact same continuous filter, risk-neutral SAC enters an unmasked unsafe intermediate speed band and collides, whereas CVaR-15% PG-QRSAC clears in 2.6 s (0.00 s HB).",
+        catZh: "风险厌恶 vs 同滤波 SAC", catEn: "CVaR vs Filtered SAC",
+        titleZh: "09 · 同安全滤波器下：CVaR-15% PG-QRSAC vs 风险中性 SAC",
+        titleEn: "09 · CVaR-15% PG-QRSAC vs. Risk-Neutral SAC Under Identical Filter",
+        descZh: "即便套上完全一致的连续安全滤波器，无引导风险中性 SAC 仍落入非单调中间危险速段发生碰撞（U = -83.0）；我方 0.00 s 重刹、2.6 s 干脆通过。",
+        descEn: "Even wrapped in the exact same continuous safety filter, unguided risk-neutral SAC enters an unmasked unsafe intermediate speed band and collides; Ours clears in 2.6 s (0.00 s HB).",
         ours: { coll: 0, hb: "0.00 s", pass: "2.6 s", u: "-2.60" },
         base: { nameZh: "同域 SAC + 相同滤波器", nameEn: "Filtered Discrete SAC", coll: 1, freeze: false, hb: "1.00 s", pass: "2.8 s", u: "-83.0" }
       },
@@ -2799,15 +1350,15 @@
         file: "10_compare_obs_noise_vs_filtered_sac.mp4",
         poster: "10_compare_obs_noise_vs_filtered_sac.jpg",
         layout: "B",
-        group: "stress",
+        groups: ["stress"],
         map: "Town10HD_Opt",
         bandZh: "观测噪声 0.2m/s", bandEn: "Sensor Noise",
         size: "1.1 MB",
         catZh: "传感器噪声鲁棒性", catEn: "Observation Noise",
         titleZh: "10 · 零样本高斯感知噪声（0.2 m / 0.2 m/s 实时抖动）",
         titleEn: "10 · Zero-Shot Gaussian Sensor Noise (0.2 m Pos / 0.2 m/s Vel)",
-        descZh: "青色抖动框与虚线直观展示实时感知误差：同滤波 SAC 急刹至 -5.6 m/s² 后依然碰撞；我方零样本抗噪 2.6 s 平稳安全通过（跨 5 种子显著胜出）。",
-        descEn: "Cyan jittering brackets & tethers visualize real-time detection error: Filtered SAC slams -5.6 m/s² hard brake and still collides, while Ours clears safely (statistically significant across 5 seeds).",
+        descZh: "青色抖动框与虚线直观展示实时感知误差：同滤波 SAC 急刹至 -5.6 m/s² 后依然碰撞；我方零样本抗噪 2.6 s 平稳安全通过。",
+        descEn: "Cyan jittering brackets & tethers visualize real-time detection error: Filtered SAC slams -5.6 m/s² hard brake and still collides, while Ours clears safely.",
         ours: { coll: 0, hb: "0.40 s", pass: "2.6 s", u: "-3.80" },
         base: { nameZh: "同域 SAC + 相同滤波器", nameEn: "Filtered Discrete SAC", coll: 1, freeze: false, hb: "1.20 s", pass: "3.9 s", u: "-83.6" }
       },
@@ -2816,7 +1367,7 @@
         file: "11_multicity_town01_riverside.mp4",
         poster: "11_multicity_town01_riverside.jpg",
         layout: "B",
-        group: "city",
+        groups: ["city"],
         map: "Town01",
         bandZh: "跨城·河畔礼让", bandEn: "Town01 Polite",
         size: "1.2 MB",
@@ -2833,7 +1384,7 @@
         file: "12_multicity_town05_urban.mp4",
         poster: "12_multicity_town05_urban.jpg",
         layout: "B",
-        group: "city",
+        groups: ["city"],
         map: "Town05",
         bandZh: "跨城·现代商务区", bandEn: "Town05 Urban",
         size: "1.0 MB",
@@ -2847,27 +1398,18 @@
       }
     ];
 
-    const GROUPS = ["all", "deep", "teacher", "safety", "stress", "city"];
+    const GROUPS = ["all", "occ3d", "deep", "teacher", "safety", "stress", "city"];
 
     const _urlLang = new URLSearchParams(window.location.search).get("lang");
     let lang = (_urlLang === "en" || _urlLang === "zh")
       ? _urlLang
       : ((navigator.language || "zh").toLowerCase().startsWith("zh") ? "zh" : "en");
     let activeGroup = "all";
-    let currentHeroIdx = 0;
+    let currentHeroIdx = 0; // Default to Video 13 (3D Parked-Vehicle Occlusion + Sightline Cone)
     let currentModalIdx = null;
     let modalRate = 1.0;
 
     function t(key) { return I18N[lang][key]; }
-
-    function selectBench(id) {
-      document.querySelectorAll(".bench-tab").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.bench === id);
-      });
-      document.querySelectorAll(".bench-panel").forEach(p => {
-        p.classList.toggle("active", p.id === `bench-${id}`);
-      });
-    }
 
     function buildMetricsHtml(v) {
       const oursTag = `${t("safePass")}`;
@@ -2905,10 +1447,6 @@
       document.querySelectorAll("[data-i18n]").forEach(el => {
         const k = el.getAttribute("data-i18n");
         if (I18N[lang][k] !== undefined) el.textContent = I18N[lang][k];
-      });
-      document.querySelectorAll("[data-i18n-html]").forEach(el => {
-        const k = el.getAttribute("data-i18n-html");
-        if (I18N[lang][k] !== undefined) el.innerHTML = I18N[lang][k];
       });
       renderFilters();
       renderHeroMeta();
@@ -2960,7 +1498,7 @@
     function renderFilters() {
       const bar = document.getElementById("filterBar");
       bar.innerHTML = GROUPS.map(g => {
-        const count = g === "all" ? VIDEOS.length : VIDEOS.filter(v => v.group === g).length;
+        const count = g === "all" ? VIDEOS.length : VIDEOS.filter(v => v.groups.includes(g)).length;
         return `<button class="filter-pill ${activeGroup === g ? "active" : ""}" onclick="setFilter('${g}')">
           <span>${I18N[lang].cats[g]}</span>
           <span class="filter-count">${count}</span>
@@ -2976,7 +1514,7 @@
 
     function renderGallery() {
       const grid = document.getElementById("videoGrid");
-      const list = activeGroup === "all" ? VIDEOS : VIDEOS.filter(v => v.group === activeGroup);
+      const list = activeGroup === "all" ? VIDEOS : VIDEOS.filter(v => v.groups.includes(activeGroup));
       grid.innerHTML = list.map(v => {
         const realIdx = VIDEOS.indexOf(v);
         const cat = lang === "zh" ? v.catZh : v.catEn;
@@ -2984,8 +1522,9 @@
         const title = lang === "zh" ? v.titleZh : v.titleEn;
         const desc = lang === "zh" ? v.descZh : v.descEn;
         const lTag = v.layout === "A" ? t("layoutA") : t("layoutB");
+        const catCls = v.isNew ? "badge-occ" : (v.layout === "A" ? "badge-layout-a" : "badge-cat");
         return `
-          <article class="v-card" data-idx="${realIdx}"
+          <article class="v-card ${v.isNew ? "v-card-new" : ""}" data-idx="${realIdx}"
                    onclick="openModal(${realIdx})"
                    onmouseenter="startPreview(this, 'videos/${v.file}')"
                    onmouseleave="stopPreview(this)">
@@ -2994,7 +1533,7 @@
               <video muted loop playsinline preload="none"></video>
               <div class="v-thumb-overlay">
                 <div class="v-badges-top">
-                  <span class="badge ${v.layout === "A" ? "badge-layout-a" : "badge-cat"}">${cat}</span>
+                  <span class="badge ${catCls}">${cat}</span>
                   <span class="badge badge-map">${v.map}</span>
                 </div>
                 <div class="v-badges-bottom">
@@ -3073,24 +1612,6 @@
       if (e.target.id === "modalBackdrop") closeModal();
     }
 
-    function openImgModal(src, title, desc) {
-      document.getElementById("imgModalSrc").src = src;
-      document.getElementById("imgModalSrc").alt = title;
-      document.getElementById("imgModalTitle").textContent = title;
-      document.getElementById("imgModalSub").textContent = desc;
-      document.getElementById("imgModalBackdrop").classList.add("open");
-      document.body.style.overflow = "hidden";
-    }
-
-    function closeImgModal() {
-      document.getElementById("imgModalBackdrop").classList.remove("open");
-      document.body.style.overflow = "";
-    }
-
-    function onImgBackdropClick(e) {
-      if (e.target.id === "imgModalBackdrop") closeImgModal();
-    }
-
     function stepModal(delta) {
       if (currentModalIdx === null) return;
       currentModalIdx = (currentModalIdx + delta + VIDEOS.length) % VIDEOS.length;
@@ -3115,15 +1636,6 @@
       }
     }
 
-    function copyBibtex() {
-      const text = document.getElementById("bibtexCode").textContent;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast(t("bibCopied"))).catch(() => showToast(t("bibCopied")));
-      } else {
-        showToast(t("bibCopied"));
-      }
-    }
-
     function showToast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg;
@@ -3133,10 +1645,6 @@
     }
 
     document.addEventListener("keydown", e => {
-      if (document.getElementById("imgModalBackdrop").classList.contains("open")) {
-        if (e.key === "Escape") closeImgModal();
-        return;
-      }
       if (currentModalIdx === null) return;
       if (e.key === "Escape") closeModal();
       else if (e.key === "ArrowRight") stepModal(1);
